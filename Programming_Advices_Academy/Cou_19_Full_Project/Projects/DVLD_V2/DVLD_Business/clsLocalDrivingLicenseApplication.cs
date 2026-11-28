@@ -9,6 +9,6 @@
 
         public int licenseClassID { set; get; }
 
-        public clsLicenseClass LicenseClassInfo;
+        //public clsLicenseClass LicenseClassInfo;
     }
 }
