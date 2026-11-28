@@ -91,5 +91,20 @@ namespace DVLD_Test.DataAccessTests
                 Console.WriteLine($"[FAIL] Could not add LicenseClass '{className}'. Check SQL query, constraints, or connection.");
             }
         }
+
+        public static void TestUpdateLicenseClass(int licenseClassID, string className, string classDescription, byte minimumAllowedAge, byte defaultValidityLength, float classFees)
+        {
+            bool isUpdated = clsLicenseClassData.UpdateLicenseClass(licenseClassID, className, classDescription, minimumAllowedAge, defaultValidityLength, classFees);
+
+            if (isUpdated)
+            {
+                Console.WriteLine($"[PASS] Updated LicenseClass #{licenseClassID} successfully.");
+                Console.WriteLine($"ClassName: {className} | MinAge: {minimumAllowedAge} | " + $"Validity: {defaultValidityLength} yrs | Fees: {classFees}");
+            }
+            else
+            {
+                Console.WriteLine($"[FAIL] Could not update LicenseClass #{licenseClassID}. Check ID existence or SQL constraints.");
+            }
+        }
     }
 }

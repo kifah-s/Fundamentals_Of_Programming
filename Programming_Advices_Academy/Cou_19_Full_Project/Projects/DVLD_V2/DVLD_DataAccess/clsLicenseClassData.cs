@@ -185,5 +185,48 @@ namespace DVLD_DataAccess
 
             return licenseClassID;
         }
+
+        public static bool UpdateLicenseClass(int licenseClassID, string className, string classDescription, byte minimumAllowedAge, byte defaultValidityLength, float classFees)
+        {
+            int rowsAffected = 0;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = @"Update LicenseClasses  
+                             SET ClassName = @className,
+                                 ClassDescription = @classDescription,
+                                 MinimumAllowedAge = @minimumAllowedAge,
+                                 DefaultValidityLength = @defaultValidityLength,
+                                 ClassFees = @classFees
+                                 WHERE LicenseClassID = @licenseClassID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@licenseClassID", licenseClassID);
+            command.Parameters.AddWithValue("@className", className);
+            command.Parameters.AddWithValue("@classDescription", classDescription);
+            command.Parameters.AddWithValue("@minimumAllowedAge", minimumAllowedAge);
+            command.Parameters.AddWithValue("@defaultValidityLength", defaultValidityLength);
+            command.Parameters.AddWithValue("@classFees", classFees);
+
+
+            try
+            {
+                connection.Open();
+
+                rowsAffected = command.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+                return false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return (rowsAffected > 0);
+        }
     }
 }

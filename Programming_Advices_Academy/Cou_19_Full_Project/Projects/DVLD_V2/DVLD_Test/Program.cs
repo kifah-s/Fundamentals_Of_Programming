@@ -1,6 +1,4 @@
-﻿using DVLD_Test.DataAccessTests;
-
-namespace DVLD_Test
+﻿namespace DVLD_Test
 {
     internal class Program
     {
@@ -97,8 +95,10 @@ namespace DVLD_Test
             //clsLicenseClassDataTests.TestGetLicenseClassInfoByID(1);
             //clsLicenseClassDataTests.TestGetLicenseClassInfoByClassName("Class 3 - Small Motorcycle");
             //clsLicenseClassDataTests.TestGetAllLicenseClasses();
-            clsLicenseClassDataTests.TestAddNewLicenseClass("test", "test", 18, 5, 10);
+            //clsLicenseClassDataTests.TestAddNewLicenseClass("test", "test", 18, 5, 10);
+            //clsLicenseClassDataTests.TestUpdateLicenseClass(8, "test2", "test2", 18, 5, 10);
 
+            // ---------------------------------------------------------------
 
 
 
