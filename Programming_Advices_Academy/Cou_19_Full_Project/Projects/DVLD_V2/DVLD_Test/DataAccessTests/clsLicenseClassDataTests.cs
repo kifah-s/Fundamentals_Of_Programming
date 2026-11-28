@@ -1,4 +1,5 @@
 ﻿using DVLD_DataAccess;
+using System.Data;
 
 namespace DVLD_Test.DataAccessTests
 {
@@ -51,6 +52,28 @@ namespace DVLD_Test.DataAccessTests
             else
             {
                 Console.WriteLine($"[NOT FOUND / FALSE] LicenseClass '{className}' was not found.");
+            }
+        }
+
+        public static void TestGetAllLicenseClasses()
+        {
+            DataTable dt = clsLicenseClassData.GetAllLicenseClasses();
+
+            if (dt != null && dt.Rows.Count > 0)
+            {
+                Console.WriteLine($"[PASS] Retrieved {dt.Rows.Count} License Class(es) ordered by ClassName.");
+
+                Console.WriteLine("Columns: " + string.Join(" | ", dt.Columns.Cast<DataColumn>().Select(c => c.ColumnName)));
+
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    DataRow row = dt.Rows[i];
+                    Console.WriteLine($"  Row {i + 1}: " + string.Join(" | ", row.ItemArray));
+                }
+            }
+            else
+            {
+                Console.WriteLine("[EMPTY / NO ROWS] No LicenseClasses found (DataTable is empty).");
             }
         }
     }
