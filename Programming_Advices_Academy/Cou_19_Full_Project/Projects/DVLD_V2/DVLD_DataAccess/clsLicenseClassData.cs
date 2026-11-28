@@ -139,5 +139,51 @@ namespace DVLD_DataAccess
 
             return dt;
         }
+
+        public static int AddNewLicenseClass(string className, string classDescription, byte minimumAllowedAge, byte defaultValidityLength, float classFees)
+        {
+            int licenseClassID = -1;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = @"INSERT INTO LicenseClasses 
+                            (ClassName, ClassDescription, MinimumAllowedAge, DefaultValidityLength,ClassFees)
+                            VALUES
+                            (@className, @classDescription, @minimumAllowedAge, @defaultValidityLength, @classFees);
+
+                            SELECT SCOPE_IDENTITY();";
+
+
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@className", className);
+            command.Parameters.AddWithValue("@classDescription", classDescription);
+            command.Parameters.AddWithValue("@minimumAllowedAge", minimumAllowedAge);
+            command.Parameters.AddWithValue("@defaultValidityLength", defaultValidityLength);
+            command.Parameters.AddWithValue("@classFees", classFees);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                {
+                    licenseClassID = insertedID;
+                }
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return licenseClassID;
+        }
     }
 }

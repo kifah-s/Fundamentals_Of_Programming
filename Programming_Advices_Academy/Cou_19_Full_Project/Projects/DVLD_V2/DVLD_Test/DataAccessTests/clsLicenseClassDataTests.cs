@@ -76,5 +76,20 @@ namespace DVLD_Test.DataAccessTests
                 Console.WriteLine("[EMPTY / NO ROWS] No LicenseClasses found (DataTable is empty).");
             }
         }
+
+        public static void TestAddNewLicenseClass(string className, string classDescription, byte minimumAllowedAge, byte defaultValidityLength, float classFees)
+        {
+            int newID = clsLicenseClassData.AddNewLicenseClass(className, classDescription, minimumAllowedAge, defaultValidityLength, classFees);
+
+            if (newID != -1)
+            {
+                Console.WriteLine($"[PASS] Added new LicenseClass! New ID: {newID}");
+                Console.WriteLine($"ClassName: {className} | MinAge: {minimumAllowedAge} | " + $"Validity: {defaultValidityLength} yrs | Fees: {classFees}");
+            }
+            else
+            {
+                Console.WriteLine($"[FAIL] Could not add LicenseClass '{className}'. Check SQL query, constraints, or connection.");
+            }
+        }
     }
 }
