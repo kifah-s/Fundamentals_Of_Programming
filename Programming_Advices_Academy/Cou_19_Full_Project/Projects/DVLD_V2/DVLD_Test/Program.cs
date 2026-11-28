@@ -94,7 +94,8 @@ namespace DVLD_Test
             // ---------------------------------------------------------------
 
             // clsLicenseClassData
-            clsLicenseClassDataTests.TestGetLicenseClassInfoByID(1);
+            //clsLicenseClassDataTests.TestGetLicenseClassInfoByID(1);
+            clsLicenseClassDataTests.TestGetLicenseClassInfoByClassName("Class 3 - Small Motorcycle");
 
 
 
