@@ -245,6 +245,9 @@ namespace DVLD_Business
             return clsLocalDrivingLicenseApplicationData.IsThereAnActiveScheduledTest(localDrivingLicenseApplicationID, (int)testTypeID);
         }
 
-
+        //public clsTest GetLastTestPerTestType(clsTestType.enTestType TestTypeID)
+        //{
+        //    return clsTest.FindLastTestPerPersonAndLicenseClass(this.ApplicantPersonID, this.LicenseClassID, TestTypeID);
+        //}
     }
 }
