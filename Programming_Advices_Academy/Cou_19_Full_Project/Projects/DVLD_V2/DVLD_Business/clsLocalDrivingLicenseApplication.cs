@@ -1,4 +1,5 @@
 ﻿using DVLD_DataAccess;
+using System.Data;
 
 namespace DVLD_Business
 {
@@ -99,6 +100,149 @@ namespace DVLD_Business
             {
                 return null;
             }
+        }
+
+        public bool Save()
+        {
+            /*
+             Because of inheritance first we call the save method in the base class,
+             it will take care of adding all information to the application table.
+            */
+            base.mode = (clsApplication.enMode)mode;
+            if (!base.Save())
+            {
+                return false;
+            }
+
+            // After we save the main application now we save the sub application.
+            switch (mode)
+            {
+                case enMode.addNew:
+                    if (_AddNewLocalDrivingLicenseApplication())
+                    {
+                        mode = enMode.Update;
+
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+
+                case enMode.Update:
+                    {
+                        return _UpdateLocalDrivingLicenseApplication();
+                    }
+            }
+
+            return false;
+        }
+
+        public static DataTable GetAllLocalDrivingLicenseApplications()
+        {
+            return clsLocalDrivingLicenseApplicationData.GetAllLocalDrivingLicenseApplications();
+        }
+
+        public bool Delete()
+        {
+            bool isLocalDrivingApplicationDeleted = false;
+            bool isBaseApplicationDeleted = false;
+
+            // First we delete the Local Driving License Application.
+            isLocalDrivingApplicationDeleted = clsLocalDrivingLicenseApplicationData.DeleteLocalDrivingLicenseApplication(this.localDrivingLicenseApplicationID);
+
+            if (!isLocalDrivingApplicationDeleted)
+            {
+                return false;
+            }
+
+            // Then we delete the base Application.
+            isBaseApplicationDeleted = base.SetDelete();
+
+            return isBaseApplicationDeleted;
+        }
+
+        public bool DoesPassTestType(clsTestType.enTestType testTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.DoesPassTestType(this.localDrivingLicenseApplicationID, (int)testTypeID);
+        }
+
+        public static bool DoesPassTestType(int localDrivingLicenseApplicationID, clsTestType.enTestType testTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.DoesPassTestType(localDrivingLicenseApplicationID, (int)testTypeID);
+        }
+
+        public bool DoesPassPreviousTest(clsTestType.enTestType currentTestType)
+        {
+            switch (currentTestType)
+            {
+                case clsTestType.enTestType.visionTest:
+                    {
+                        // In this case no required previous test to pass.
+                        return true;
+                    }
+
+                case clsTestType.enTestType.writtenTest:
+                    {
+                        /*
+                         Written Test, you cannot schedule it before person passes the vision test.
+                         We check if pass vision test 1.
+                        */
+                        return this.DoesPassPreviousTest(clsTestType.enTestType.visionTest);
+                    }
+
+                case clsTestType.enTestType.streetTest:
+                    {
+                        /*
+                         Street Test, you cannot schedule it before person passes the written test.
+                         We check if pass Written 2.
+                        */
+                        return this.DoesPassPreviousTest(clsTestType.enTestType.writtenTest);
+                    }
+
+                default:
+                    {
+                        return false;
+                    }
+            }
+
+        }
+
+        public bool DoesAttendTestType(clsTestType.enTestType testTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.DoesAttendTestType(this.localDrivingLicenseApplicationID, (int)testTypeID);
+        }
+
+        public byte TotalTrialsPerTest(clsTestType.enTestType testTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.TotalTrialsPerTest(this.localDrivingLicenseApplicationID, (int)testTypeID);
+        }
+
+        public static byte TotalTrialsPerTest(int localDrivingLicenseApplicationID, clsTestType.enTestType testTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.TotalTrialsPerTest(localDrivingLicenseApplicationID, (int)testTypeID);
+        }
+
+        public bool AttendedTest(clsTestType.enTestType testTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.TotalTrialsPerTest(this.localDrivingLicenseApplicationID, (int)testTypeID) > 0;
+        }
+
+        public static bool AttendedTest(int localDrivingLicenseApplicationID, clsTestType.enTestType testTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.TotalTrialsPerTest(localDrivingLicenseApplicationID, (int)testTypeID) > 0;
+        }
+
+        public bool IsThereAnActiveScheduledTest(clsTestType.enTestType testTypeID)
+        {
+
+            return clsLocalDrivingLicenseApplicationData.IsThereAnActiveScheduledTest(this.localDrivingLicenseApplicationID, (int)testTypeID);
+        }
+
+        public static bool IsThereAnActiveScheduledTest(int localDrivingLicenseApplicationID, clsTestType.enTestType testTypeID)
+        {
+
+            return clsLocalDrivingLicenseApplicationData.IsThereAnActiveScheduledTest(localDrivingLicenseApplicationID, (int)testTypeID);
         }
 
 
