@@ -1,6 +1,4 @@
-﻿using DVLD_Test.DataAccessTests;
-
-namespace DVLD_Test
+﻿namespace DVLD_Test
 {
     internal class Program
     {
@@ -111,7 +109,16 @@ namespace DVLD_Test
 
             // clsTestAppointmentDataTests ..
             //clsTestAppointmentDataTests.TestGetTestAppointmentInfoByID(110);
-            clsTestAppointmentDataTests.TestGetLastTestAppointment(36, 2);
+            //clsTestAppointmentDataTests.TestGetLastTestAppointment(36, 2);
+            //clsTestAppointmentDataTests.TestGetAllTestAppointments();
+            //clsTestAppointmentDataTests.TestGetApplicationTestAppointmentsPerTestType(36, 2);
+            //clsTestAppointmentDataTests.TestAddNewTestAppointment(2, 36, DateTime.Now, 20, 1, 115);
+            //clsTestAppointmentDataTests.TestUpdateTestAppointment(128, 3, 36, DateTime.Now, 20, 1, true, 115);
+            //clsTestAppointmentDataTests.TestGetTestID(111);
+
+            // ---------------------------------------------------------------
+
+
 
 
             Console.ReadKey();
