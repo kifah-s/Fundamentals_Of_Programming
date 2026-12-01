@@ -1,4 +1,6 @@
-﻿namespace DVLD_Test
+﻿using DVLD_Test.DataAccessTests;
+
+namespace DVLD_Test
 {
     internal class Program
     {
@@ -100,14 +102,16 @@
 
             // ---------------------------------------------------------------
 
+            // clsTestDataTests ..
             //clsTestDataTests.TestGetTestInfoByID(64);
             //clsTestDataTests.TestGetLastTestByPersonAndTestTypeAndLicenseClass(1, 1, 1);
             //clsTestDataTests.TestGetAllTests();
 
             // ---------------------------------------------------------------
 
-
-
+            // clsTestAppointmentDataTests ..
+            //clsTestAppointmentDataTests.TestGetTestAppointmentInfoByID(110);
+            clsTestAppointmentDataTests.TestGetLastTestAppointment(36, 2);
 
 
             Console.ReadKey();
