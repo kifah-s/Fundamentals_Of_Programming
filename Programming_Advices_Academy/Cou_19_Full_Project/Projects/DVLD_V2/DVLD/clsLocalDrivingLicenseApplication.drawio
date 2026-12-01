@@ -1,0 +1,31 @@
+<mxfile host="embed.diagrams.net">
+  <diagram id="yFBmoKcTV4G0Bz9tIUjm" name="Page-1">
+    <mxGraphModel dx="1071" dy="550" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fSEyuLiuCGOL0NXKTc_m-3" edge="1" parent="1" source="fSEyuLiuCGOL0NXKTc_m-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;fillColor=#e1d5e7;strokeColor=#9673a6;" target="fSEyuLiuCGOL0NXKTc_m-2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fSEyuLiuCGOL0NXKTc_m-5" edge="1" parent="1" source="fSEyuLiuCGOL0NXKTc_m-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;fillColor=#e1d5e7;strokeColor=#9673a6;" target="fSEyuLiuCGOL0NXKTc_m-4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fSEyuLiuCGOL0NXKTc_m-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;&lt;b style=&quot;&quot;&gt;clsLocalDrivingLicenseApplication&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="360" x="240" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="fSEyuLiuCGOL0NXKTc_m-2" parent="1" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;rounded=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;1: clsLicenseClass&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="240" x="40" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="fSEyuLiuCGOL0NXKTc_m-7" edge="1" parent="1" source="fSEyuLiuCGOL0NXKTc_m-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;fillColor=#e1d5e7;strokeColor=#9673a6;" target="fSEyuLiuCGOL0NXKTc_m-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fSEyuLiuCGOL0NXKTc_m-4" parent="1" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;rounded=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;2: clsTest&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="240" x="560" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="fSEyuLiuCGOL0NXKTc_m-6" parent="1" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;rounded=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;3: clsTestAppointment&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="240" x="560" y="240" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
