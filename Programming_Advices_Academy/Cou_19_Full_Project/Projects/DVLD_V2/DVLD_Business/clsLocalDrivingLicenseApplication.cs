@@ -244,9 +244,36 @@ namespace DVLD_Business
             return clsLocalDrivingLicenseApplicationData.IsThereAnActiveScheduledTest(localDrivingLicenseApplicationID, (int)testTypeID);
         }
 
-        //public clsTest GetLastTestPerTestType(clsTestType.enTestType TestTypeID)
+        public clsTest GetLastTestPerTestType(clsTestType.enTestType testTypeID)
+        {
+            return clsTest.FindLastTestPerPersonAndLicenseClass(this.applicantPersonID, this.licenseClassID, testTypeID);
+        }
+
+        public byte GetPassedTestCount()
+        {
+            return clsTest.GetPassedTestCount(this.localDrivingLicenseApplicationID);
+        }
+
+        public static byte GetPassedTestCount(int localDrivingLicenseApplicationID)
+        {
+            return clsTest.GetPassedTestCount(localDrivingLicenseApplicationID);
+        }
+
+        public bool PassedAllTests()
+        {
+            return clsTest.PassedAllTests(this.localDrivingLicenseApplicationID);
+        }
+
+        public static bool PassedAllTests(int localDrivingLicenseApplicationID)
+        {
+            // If total passed test less than 3 it will return false otherwise will return true.
+            return clsTest.PassedAllTests(localDrivingLicenseApplicationID);
+        }
+
+        //public int IssueLicenseForTheFirstTime(string notes, int createdByUserID)
         //{
-        //    return clsTest.FindLastTestPerPersonAndLicenseClass(this.ApplicantPersonID, this.LicenseClassID, TestTypeID);
+        //    int driverID = -1;
+        //    clsDriver driver = clsDriver.FindByPersonID(this.applicantPersonID);
         //}
     }
 }
