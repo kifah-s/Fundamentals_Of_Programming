@@ -1,4 +1,6 @@
-﻿namespace DVLD_Test
+﻿using DVLD_Test.DataAccessTests;
+
+namespace DVLD_Test
 {
     internal class Program
     {
@@ -121,6 +123,7 @@
             // clsDriverDataTests..
             //clsDriverDataTests.TestGetDriverInfoByDriverID(8);
             //clsDriverDataTests.TestGetDriverInfoByPersonID(1025);
+            clsDriverDataTests.TestGetAllDrivers();
 
             // ---------------------------------------------------------------
 
