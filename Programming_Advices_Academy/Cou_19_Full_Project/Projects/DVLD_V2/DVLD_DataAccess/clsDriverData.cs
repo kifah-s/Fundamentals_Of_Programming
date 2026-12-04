@@ -51,5 +51,54 @@ namespace DVLD_DataAccess
 
             return isFound;
         }
+
+        public static bool GetDriverInfoByPersonID(int personID, ref int driverID, ref int createdByUserID, ref DateTime createdDate)
+        {
+            bool isFound = false;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = "SELECT * FROM Drivers WHERE PersonID = @personID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@personID", personID);
+
+            try
+            {
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    // The record was found.
+                    isFound = true;
+
+                    driverID = (int)reader["DriverID"];
+                    createdByUserID = (int)reader["CreatedByUserID"];
+                    createdDate = (DateTime)reader["CreatedDate"];
+
+                }
+                else
+                {
+                    // The record was not found.
+                    isFound = false;
+                }
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+                isFound = false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return isFound;
+        }
     }
 }
