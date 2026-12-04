@@ -75,5 +75,39 @@ namespace DVLD_Test.DataAccessTests
                 Console.WriteLine("[EMPTY / NO ROWS] No drivers found in Drivers_View.");
             }
         }
+
+        public static void TestAddNewDriver(int personID, int createdByUserID)
+        {
+            int newDriverID = clsDriverData.AddNewDriver(personID, createdByUserID);
+
+            if (newDriverID != -1)
+            {
+                Console.WriteLine($"[PASS] Added new Driver! New DriverID: {newDriverID}");
+                Console.WriteLine($"PersonID        : {personID}");
+                Console.WriteLine($"CreatedByUserID : {createdByUserID}");
+                Console.WriteLine($"CreatedDate     : set automatically via DateTime.Now inside DAL");
+            }
+            else
+            {
+                Console.WriteLine($"[FAIL] Could not add Driver for Person #{personID} | CreatedByUser #{createdByUserID}. " + "Check Foreign Keys (PersonID, UserID) or unique constraints on PersonID.");
+            }
+        }
+
+        public static void TestUpdateDriver(int driverID, int personID, int createdByUserID)
+        {
+            bool isUpdated = clsDriverData.UpdateDriver(driverID, personID, createdByUserID);
+
+            if (isUpdated)
+            {
+                Console.WriteLine($"[PASS] Updated Driver #{driverID} successfully.");
+                Console.WriteLine($"PersonID        : {personID}");
+                Console.WriteLine($"CreatedByUserID : {createdByUserID}");
+                Console.WriteLine($"CreatedDate     : unchanged (not updated by design)");
+            }
+            else
+            {
+                Console.WriteLine($"[FAIL] Could not update Driver #{driverID}. " + "Check if DriverID exists or if PersonID / CreatedByUserID are valid.");
+            }
+        }
     }
 }
