@@ -70,6 +70,64 @@ namespace DVLD_Test.DataAccessTests
             }
         }
 
+        public static void TestGetDriverLicenses(int driverID)
+        {
+            DataTable dt = clsLicenseData.GetDriverLicenses(driverID);
 
+            if (dt != null && dt.Rows.Count > 0)
+            {
+                Console.WriteLine($"[PASS] Retrieved {dt.Rows.Count} license(s) for Driver #{driverID} " + "(ordered by IsActive DESC, ExpirationDate DESC).");
+
+                Console.WriteLine("Columns: " + string.Join(" | ", dt.Columns.Cast<DataColumn>().Select(c => c.ColumnName)));
+
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    DataRow row = dt.Rows[i];
+                    Console.WriteLine($"  Row {i + 1}: " + $"LicenseID={row["LicenseID"]} | " + $"AppID={row["ApplicationID"]} | " + $"ClassName={row["ClassName"]} | " + $"IssueDate={row["IssueDate"]} | " + $"ExpirationDate={row["ExpirationDate"]} | " + $"IsActive={row["IsActive"]}");
+                }
+            }
+            else
+            {
+                Console.WriteLine($"[EMPTY / NO ROWS] No licenses found for Driver #{driverID}.");
+            }
+        }
+
+        public static void TestAddNewLicense(int applicationID, int driverID, int licenseClass, DateTime issueDate, DateTime expirationDate, string notes, float paidFees, bool isActive, byte issueReason, int createdByUserID)
+        {
+            int newLicenseID = clsLicenseData.AddNewLicense(applicationID, driverID, licenseClass, issueDate, expirationDate, notes, paidFees, isActive, issueReason, createdByUserID);
+
+            if (newLicenseID != -1)
+            {
+                Console.WriteLine($"[PASS] Added new License! New LicenseID: {newLicenseID}");
+                Console.WriteLine($"ApplicationID   : {applicationID} | DriverID: {driverID} | Class: {licenseClass}");
+                Console.WriteLine($"IssueDate       : {issueDate} | ExpirationDate: {expirationDate}");
+                Console.WriteLine($"Notes           : {(string.IsNullOrEmpty(notes) ? "Empty (\"\" -> DBNull.Value)" : notes)}");
+                Console.WriteLine($"PaidFees        : {paidFees} | IsActive: {isActive} | IssueReason: {issueReason}");
+                Console.WriteLine($"CreatedByUserID : {createdByUserID}");
+            }
+            else
+            {
+                Console.WriteLine($"[FAIL] Could not add License for Application #{applicationID} | Driver #{driverID}. " + "Check Foreign Keys (ApplicationID, DriverID, LicenseClass, UserID) or table constraints.");
+            }
+        }
+
+        public static void TestUpdateLicense(int licenseID, int applicationID, int driverID, int licenseClass, DateTime issueDate, DateTime expirationDate, string notes, float paidFees, bool isActive, byte issueReason, int createdByUserID)
+        {
+            bool isUpdated = clsLicenseData.UpdateLicense(licenseID, applicationID, driverID, licenseClass, issueDate, expirationDate, notes, paidFees, isActive, issueReason, createdByUserID);
+
+            if (isUpdated)
+            {
+                Console.WriteLine($"[PASS] Updated License #{licenseID} successfully.");
+                Console.WriteLine($"ApplicationID   : {applicationID} | DriverID: {driverID} | Class: {licenseClass}");
+                Console.WriteLine($"IssueDate       : {issueDate} | ExpirationDate: {expirationDate}");
+                Console.WriteLine($"Notes           : {(string.IsNullOrEmpty(notes) ? "Empty (\"\" -> DBNull.Value)" : notes)}");
+                Console.WriteLine($"PaidFees        : {paidFees} | IsActive: {isActive} | IssueReason: {issueReason}");
+                Console.WriteLine($"CreatedByUserID : {createdByUserID}");
+            }
+            else
+            {
+                Console.WriteLine($"[FAIL] Could not update License #{licenseID}. " + "Check if LicenseID exists or if Foreign Keys / constraints are valid.");
+            }
+        }
     }
 }

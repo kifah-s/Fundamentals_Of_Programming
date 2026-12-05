@@ -104,6 +104,179 @@ namespace DVLD_DataAccess
             return dt;
         }
 
+        public static DataTable GetDriverLicenses(int driverID)
+        {
+            DataTable dt = new DataTable();
 
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = @"SELECT     
+                           Licenses.LicenseID,
+                           ApplicationID,
+		                   LicenseClasses.ClassName,
+                           Licenses.IssueDate, 
+		                   Licenses.ExpirationDate,
+                           Licenses.IsActive
+                           FROM
+                           Licenses
+                           INNER JOIN
+                           LicenseClasses
+                           ON
+                           Licenses.LicenseClass = LicenseClasses.LicenseClassID
+                           WHERE
+                           DriverID = @driverID
+                           ORDER BY
+                           IsActive DESC,
+                           ExpirationDate DESC";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@driverID", driverID);
+
+            try
+            {
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    dt.Load(reader);
+                }
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                // Console.WriteLine("Error: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dt;
+        }
+
+        public static int AddNewLicense(int applicationID, int driverID, int licenseClass, DateTime issueDate, DateTime expirationDate, string notes, float paidFees, bool isActive, byte issueReason, int createdByUserID)
+        {
+            int licenseID = -1;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = @"INSERT INTO Licenses
+                             (ApplicationID, DriverID, LicenseClass, IssueDate, ExpirationDate,
+                              Notes, PaidFees, IsActive, IssueReason, CreatedByUserID)
+                             VALUES
+                              (@applicationID, @driverID, @licenseClass, @issueDate, @expirationDate,
+                               @notes, @paidFees, @isActive, @issueReason, @createdByUserID);
+
+                             SELECT SCOPE_IDENTITY();";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@applicationID", applicationID);
+            command.Parameters.AddWithValue("@driverID", driverID);
+            command.Parameters.AddWithValue("@licenseClass", licenseClass);
+            command.Parameters.AddWithValue("@issueDate", issueDate);
+            command.Parameters.AddWithValue("@expirationDate", expirationDate);
+
+            if (notes == "")
+            {
+                command.Parameters.AddWithValue("@notes", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@notes", notes);
+            }
+
+            command.Parameters.AddWithValue("@paidFees", paidFees);
+            command.Parameters.AddWithValue("@isActive", isActive);
+            command.Parameters.AddWithValue("@issueReason", issueReason);
+            command.Parameters.AddWithValue("@createdByUserID", createdByUserID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                {
+                    licenseID = insertedID;
+                }
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return licenseID;
+        }
+
+        public static bool UpdateLicense(int licenseID, int applicationID, int driverID, int licenseClass, DateTime issueDate, DateTime expirationDate, string notes, float paidFees, bool isActive, byte issueReason, int createdByUserID)
+        {
+            int rowsAffected = 0;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = @"UPDATE Licenses
+                             SET ApplicationID = @applicationID,
+                                 DriverID = @driverID,
+                                 LicenseClass = @licenseClass,
+                                 IssueDate = @issueDate,
+                                 ExpirationDate = @expirationDate,
+                                 Notes = @notes,
+                                 PaidFees = @paidFees,
+                                 IsActive = @isActive,IssueReason=@IssueReason,
+                                 CreatedByUserID = @createdByUserID
+                             WHERE
+                                 LicenseID = @licenseID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@licenseID", licenseID);
+            command.Parameters.AddWithValue("@applicationID", applicationID);
+            command.Parameters.AddWithValue("@driverID", driverID);
+            command.Parameters.AddWithValue("@licenseClass", licenseClass);
+            command.Parameters.AddWithValue("@issueDate", issueDate);
+            command.Parameters.AddWithValue("@expirationDate", expirationDate);
+
+            if (notes == "")
+            {
+                command.Parameters.AddWithValue("@Notes", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@Notes", notes);
+            }
+
+            command.Parameters.AddWithValue("@paidFees", paidFees);
+            command.Parameters.AddWithValue("@isActive", isActive);
+            command.Parameters.AddWithValue("@issueReason", issueReason);
+            command.Parameters.AddWithValue("@createdByUserID", createdByUserID);
+
+            try
+            {
+                connection.Open();
+
+                rowsAffected = command.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+                return false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return (rowsAffected > 0);
+        }
     }
 }

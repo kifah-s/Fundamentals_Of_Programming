@@ -131,7 +131,10 @@ namespace DVLD_Test
 
             // clsLicenseDataTests ..
             //clsLicenseDataTests.TestGetLicenseInfoByID(23);
-            clsLicenseDataTests.TestGetAllLicenses();
+            //clsLicenseDataTests.TestGetAllLicenses();
+            //clsLicenseDataTests.TestGetDriverLicenses(8);
+            //clsLicenseDataTests.TestAddNewLicense(110, 8, 2, DateTime.Now, DateTime.Now, "Test", 20, true, 1, 1);
+            clsLicenseDataTests.TestUpdateLicense(29, 110, 8, 2, DateTime.Now, DateTime.Now, "Test 2", 20, true, 1, 1);
 
 
             // ---------------------------------------------------------------
