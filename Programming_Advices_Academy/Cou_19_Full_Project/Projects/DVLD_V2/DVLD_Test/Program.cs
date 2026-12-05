@@ -1,6 +1,4 @@
-﻿using DVLD_Test.DataAccessTests;
-
-namespace DVLD_Test
+﻿namespace DVLD_Test
 {
     internal class Program
     {
@@ -134,7 +132,9 @@ namespace DVLD_Test
             //clsLicenseDataTests.TestGetAllLicenses();
             //clsLicenseDataTests.TestGetDriverLicenses(8);
             //clsLicenseDataTests.TestAddNewLicense(110, 8, 2, DateTime.Now, DateTime.Now, "Test", 20, true, 1, 1);
-            clsLicenseDataTests.TestUpdateLicense(29, 110, 8, 2, DateTime.Now, DateTime.Now, "Test 2", 20, true, 1, 1);
+            //clsLicenseDataTests.TestUpdateLicense(29, 110, 8, 2, DateTime.Now, DateTime.Now, "Test 2", 20, true, 1, 1);
+            //clsLicenseDataTests.TestGetActiveLicenseIDByPersonID(1031, 2);
+            //clsLicenseDataTests.TestDeactivateLicense(29);
 
 
             // ---------------------------------------------------------------

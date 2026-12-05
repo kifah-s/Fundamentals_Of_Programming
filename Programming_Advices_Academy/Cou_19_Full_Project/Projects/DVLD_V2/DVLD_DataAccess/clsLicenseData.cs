@@ -278,5 +278,86 @@ namespace DVLD_DataAccess
 
             return (rowsAffected > 0);
         }
+
+        public static int GetActiveLicenseIDByPersonID(int personID, int licenseClassID)
+        {
+            int licenseID = -1;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = @"SELECT Licenses.LicenseID
+                             FROM Licenses
+                             INNER JOIN
+                             Drivers
+                             ON
+                             Licenses.DriverID = Drivers.DriverID
+                             WHERE  
+                             Licenses.LicenseClass = @licenseClass 
+                             AND
+                             Drivers.PersonID = @personID
+                             And
+                             IsActive = 1;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@personID", personID);
+            command.Parameters.AddWithValue("@licenseClass", licenseClassID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                {
+                    licenseID = insertedID;
+                }
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return licenseID;
+        }
+
+        public static bool DeactivateLicense(int licenseID)
+        {
+            int rowsAffected = 0;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = @"UPDATE Licenses
+                             SET IsActive = 0
+                             WHERE LicenseID = @licenseID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@licenseID", licenseID);
+
+            try
+            {
+                connection.Open();
+
+                rowsAffected = command.ExecuteNonQuery();
+
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+                return false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return (rowsAffected > 0);
+        }
     }
 }

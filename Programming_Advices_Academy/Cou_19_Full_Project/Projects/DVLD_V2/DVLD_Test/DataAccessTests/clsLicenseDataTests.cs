@@ -129,5 +129,33 @@ namespace DVLD_Test.DataAccessTests
                 Console.WriteLine($"[FAIL] Could not update License #{licenseID}. " + "Check if LicenseID exists or if Foreign Keys / constraints are valid.");
             }
         }
+
+        public static void TestGetActiveLicenseIDByPersonID(int personID, int licenseClassID)
+        {
+            int activeLicenseID = clsLicenseData.GetActiveLicenseIDByPersonID(personID, licenseClassID);
+
+            if (activeLicenseID != -1)
+            {
+                Console.WriteLine($"[PASS] Active License FOUND for Person #{personID} in LicenseClass #{licenseClassID} " + $"-> LicenseID: {activeLicenseID}");
+            }
+            else
+            {
+                Console.WriteLine($"[NOT FOUND / -1] No active license (IsActive = 1) found for Person #{personID} " + $"in LicenseClass #{licenseClassID}.");
+            }
+        }
+
+        public static void TestDeactivateLicense(int licenseID)
+        {
+            bool isDeactivated = clsLicenseData.DeactivateLicense(licenseID);
+
+            if (isDeactivated)
+            {
+                Console.WriteLine($"[PASS] Deactivated License #{licenseID} successfully (IsActive set to 0).");
+            }
+            else
+            {
+                Console.WriteLine($"[FAIL] Could not deactivate License #{licenseID}. " + "Check if LicenseID exists or if a database error occurred.");
+            }
+        }
     }
 }
