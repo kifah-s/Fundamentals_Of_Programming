@@ -1,6 +1,4 @@
-﻿using DVLD_Test.DataAccessTests;
-
-namespace DVLD_Test
+﻿namespace DVLD_Test
 {
     internal class Program
     {
@@ -142,7 +140,11 @@ namespace DVLD_Test
 
             //clsDetainedLicenseDataTests.TestGetDetainedLicenseInfoByID(12);
             //clsDetainedLicenseDataTests.TestGetDetainedLicenseInfoByLicenseID(27);
-            clsDetainedLicenseDataTests.TestGetAllDetainedLicenses();
+            //clsDetainedLicenseDataTests.TestGetAllDetainedLicenses();
+
+            // ---------------------------------------------------------------
+
+
 
             // ---------------------------------------------------------------
 
