@@ -1,4 +1,7 @@
-﻿namespace DVLD_Business
+﻿using DVLD_DataAccess;
+using System.Data;
+
+namespace DVLD_Business
 {
     public class clsDetainedLicense
     {
@@ -57,6 +60,102 @@
             this.releasedByUserInfo = clsUser.FindByPersonID(this.releasedByUserID);
 
             mode = enMode.update;
+        }
+
+        private bool _AddNewDetainedLicense()
+        {
+            // Call DataAccess Layer.
+            this.detainID = clsDetainedLicenseData.AddNewDetainedLicense(this.licenseID, this.detainDate, this.fineFees, this.createdByUserID);
+
+            return (this.detainID != -1);
+        }
+
+        private bool _UpdateDetainedLicense()
+        {
+            // Call DataAccess Layer.
+            return clsDetainedLicenseData.UpdateDetainedLicense(this.detainID, this.licenseID, this.detainDate, this.fineFees, this.createdByUserID);
+        }
+
+        public static clsDetainedLicense Find(int detainID)
+        {
+            int licenseID = -1;
+            DateTime detainDate = DateTime.Now;
+            float fineFees = 0;
+            int createdByUserID = -1;
+            bool isReleased = false;
+            DateTime releaseDate = DateTime.MaxValue;
+            int releasedByUserID = -1;
+            int releaseApplicationID = -1;
+
+            if (clsDetainedLicenseData.GetDetainedLicenseInfoByID(detainID, ref licenseID, ref detainDate, ref fineFees, ref createdByUserID, ref isReleased, ref releaseDate, ref releasedByUserID, ref releaseApplicationID))
+            {
+                return new clsDetainedLicense(detainID, licenseID, detainDate, fineFees, createdByUserID, isReleased, releaseDate, releasedByUserID, releaseApplicationID);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public static DataTable GetAllDetainedLicenses()
+        {
+            return clsDetainedLicenseData.GetAllDetainedLicenses();
+        }
+
+        public static clsDetainedLicense FindByLicenseID(int licenseID)
+        {
+            int detainID = -1;
+            DateTime detainDate = DateTime.Now;
+            float fineFees = 0;
+            int createdByUserID = -1;
+            bool isReleased = false;
+            DateTime releaseDate = DateTime.MaxValue;
+            int releasedByUserID = -1;
+            int releaseApplicationID = -1;
+
+            if (clsDetainedLicenseData.GetDetainedLicenseInfoByLicenseID(licenseID, ref detainID, ref detainDate, ref fineFees, ref createdByUserID, ref isReleased, ref releaseDate, ref releasedByUserID, ref releaseApplicationID))
+            {
+                return new clsDetainedLicense(detainID, licenseID, detainDate, fineFees, createdByUserID, isReleased, releaseDate, releasedByUserID, releaseApplicationID);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public bool Save()
+        {
+            switch (mode)
+            {
+                case enMode.addNew:
+                    if (_AddNewDetainedLicense())
+                    {
+                        mode = enMode.update;
+
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+
+                case enMode.update:
+                    {
+                        return _UpdateDetainedLicense();
+                    }
+            }
+
+            return false;
+        }
+
+        public static bool IsLicenseDetained(int LicenseID)
+        {
+            return clsDetainedLicenseData.IsLicenseDetained(LicenseID);
+        }
+
+        public bool ReleaseDetainedLicense(int releasedByUserID, int releaseApplicationID)
+        {
+            return clsDetainedLicenseData.ReleaseDetainedLicense(this.detainID, releasedByUserID, releaseApplicationID);
         }
     }
 }
