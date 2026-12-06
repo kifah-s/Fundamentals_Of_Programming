@@ -195,6 +195,174 @@ namespace DVLD_DataAccess
             return dt;
         }
 
+        public static int AddNewDetainedLicense(int licenseID, DateTime detainDate, float fineFees, int createdByUserID)
+        {
+            int detainID = -1;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = @"INSERT INTO dbo.DetainedLicenses
+                              (LicenseID, DetainDate, FineFees, CreatedByUserID, IsReleased)
+                             VALUES
+                              (@licenseID, @detainDate, @fineFees, @createdByUserID, 0);
+                            
+                             SELECT SCOPE_IDENTITY();";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@licenseID", licenseID);
+            command.Parameters.AddWithValue("@detainDate", detainDate);
+            command.Parameters.AddWithValue("@fineFees", fineFees);
+            command.Parameters.AddWithValue("@createdByUserID", createdByUserID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                {
+                    detainID = insertedID;
+                }
+            }
+
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+
+            return detainID;
+        }
+
+        public static bool UpdateDetainedLicense(int detainID, int licenseID, DateTime detainDate, float fineFees, int createdByUserID)
+        {
+            int rowsAffected = 0;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = @"UPDATE dbo.DetainedLicenses
+                              SET LicenseID = @licenseID, 
+                              DetainDate = @detainDate, 
+                              FineFees = @fineFees,
+                              CreatedByUserID = @createdByUserID,   
+                              WHERE
+                              DetainID = @detainID;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@detainedLicenseID", detainID);
+            command.Parameters.AddWithValue("@licenseID", licenseID);
+            command.Parameters.AddWithValue("@detainDate", detainDate);
+            command.Parameters.AddWithValue("@fineFees", fineFees);
+            command.Parameters.AddWithValue("@createdByUserID", createdByUserID);
+
+            try
+            {
+                connection.Open();
+
+                rowsAffected = command.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+                return false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return (rowsAffected > 0);
+        }
+
+        public static bool ReleaseDetainedLicense(int detainID, int releasedByUserID, int releaseApplicationID)
+        {
+            int rowsAffected = 0;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = @"UPDATE dbo.DetainedLicenses
+                              SET
+                              IsReleased = 1, 
+                              ReleaseDate = @releaseDate, 
+                              ReleaseApplicationID = @releaseApplicationID   
+                              WHERE
+                              DetainID = @detainID;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@detainID", detainID);
+            command.Parameters.AddWithValue("@releasedByUserID", releasedByUserID);
+            command.Parameters.AddWithValue("@releaseApplicationID", releaseApplicationID);
+            command.Parameters.AddWithValue("@releaseDate", DateTime.Now);
+
+            try
+            {
+                connection.Open();
+
+                rowsAffected = command.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+                return false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return (rowsAffected > 0);
+        }
+
+        public static bool IsLicenseDetained(int licenseID)
+        {
+            bool isDetained = false;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = @"Select IsDetained = 1 
+                            FROM
+                            detainedLicenses 
+                            WHERE 
+                            LicenseID = @licenseID 
+                            AND
+                            IsReleased = 0;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@licenseID", licenseID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null)
+                {
+                    isDetained = Convert.ToBoolean(result);
+                }
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+
+            return isDetained;
+        }
 
     }
 }
