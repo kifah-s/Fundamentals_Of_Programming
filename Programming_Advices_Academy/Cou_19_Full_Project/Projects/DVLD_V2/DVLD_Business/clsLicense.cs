@@ -1,4 +1,7 @@
-﻿namespace DVLD_Business
+﻿using DVLD_DataAccess;
+using System.Data;
+
+namespace DVLD_Business
 {
     public class clsLicense
     {
@@ -108,6 +111,97 @@
             this.detainedInfo = clsDetainedLicense.FindByLicenseID(this.licenseID);
 
             mode = enMode.update;
+        }
+
+        private bool _AddNewLicense()
+        {
+            // Call DataAccess Layer.
+            this.licenseID = clsLicenseData.AddNewLicense(this.applicationID, this.driverID, this.licenseClass, this.issueDate, this.expirationDate, this.notes, this.paidFees, this.isActive, (byte)this.issueReason, this.createdByUserID);
+
+            return (licenseID != -1);
+        }
+
+        private bool _UpdateLicense()
+        {
+            // Call DataAccess Layer.
+
+            return clsLicenseData.UpdateLicense(this.applicationID, this.licenseID, this.driverID, this.licenseClass, this.issueDate, this.expirationDate, this.notes, this.paidFees, this.isActive, (byte)this.issueReason, this.createdByUserID);
+        }
+
+        public static clsLicense Find(int licenseID)
+        {
+            int applicationID = -1;
+            int driverID = -1;
+            int licenseClass = -1;
+            DateTime issueDate = DateTime.Now;
+            DateTime expirationDate = DateTime.Now;
+            string notes = "";
+            float paidFees = 0;
+            bool isActive = true;
+            int createdByUserID = 1;
+            byte issueReason = 1;
+
+            if (clsLicenseData.GetLicenseInfoByID(licenseID, ref applicationID, ref driverID, ref licenseClass, ref issueDate, ref expirationDate, ref notes, ref paidFees, ref isActive, ref issueReason, ref createdByUserID))
+            {
+                return new clsLicense(licenseID, applicationID, driverID, licenseClass, issueDate, expirationDate, notes, paidFees, isActive, (enIssueReason)issueReason, createdByUserID);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public static DataTable GetAllLicenses()
+        {
+            return clsLicenseData.GetAllLicenses();
+        }
+
+        public bool Save()
+        {
+            switch (mode)
+            {
+                case enMode.addNew:
+                    if (_AddNewLicense())
+                    {
+                        mode = enMode.update;
+
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+
+                case enMode.update:
+                    return _UpdateLicense();
+            }
+
+            return false;
+        }
+
+        public static bool IsLicenseExistByPersonID(int personID, int licenseClassID)
+        {
+            return (clsLicenseData.GetActiveLicenseIDByPersonID(personID, licenseClassID) != -1);
+        }
+
+        public static int GetActiveLicenseIDByPersonID(int personID, int licenseClassID)
+        {
+            return clsLicenseData.GetActiveLicenseIDByPersonID(personID, licenseClassID);
+        }
+
+        public static DataTable GetDriverLicenses(int driverID)
+        {
+            return clsLicenseData.GetDriverLicenses(driverID);
+        }
+
+        public Boolean IsLicenseExpired()
+        {
+            return (this.expirationDate < DateTime.Now);
+        }
+
+        public bool DeactivateCurrentLicense()
+        {
+            return (clsLicenseData.DeactivateLicense(this.licenseID));
         }
 
 
