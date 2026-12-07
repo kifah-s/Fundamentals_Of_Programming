@@ -6,6 +6,7 @@ namespace DVLD_Business
     public class clsLicense
     {
         public clsDriver driverInfo;
+
         public clsLicenseClass licenseClassInfo;
 
         public clsDetainedLicense detainedInfo { set; get; }
@@ -204,6 +205,135 @@ namespace DVLD_Business
             return (clsLicenseData.DeactivateLicense(this.licenseID));
         }
 
+        public int Detain(float fineFees, int createdByUserId)
+        {
+            clsDetainedLicense detainedLicense = new clsDetainedLicense();
 
+            detainedLicense.licenseID = this.licenseID;
+            detainedLicense.detainDate = DateTime.Now;
+            detainedLicense.fineFees = Convert.ToSingle(fineFees);
+            detainedLicense.createdByUserID = createdByUserID;
+
+            if (!detainedLicense.Save())
+            {
+                return -1;
+            }
+
+            return detainedLicense.detainID;
+        }
+
+        public bool ReleaseDetainedLicense(int releasedByUserID, ref int applicationID)
+        {
+            // First Create Application.
+            clsApplication application = new clsApplication();
+
+            application.applicantPersonID = this.driverInfo.personID;
+            application.applicationDate = DateTime.Now;
+            application.applicationTypeID = (int)clsApplication.enApplicationType.releaseDetainedDrivingLicense;
+            application.applicationStatus = clsApplication.enApplicationStatus.Completed;
+            application.lastStatusDate = DateTime.Now;
+            application.paidFees = clsApplicationType.Find((int)clsApplication.enApplicationType.releaseDetainedDrivingLicense).fees;
+            application.createdByUserID = releasedByUserID;
+
+            if (!application.Save())
+            {
+                applicationID = -1;
+
+                return false;
+            }
+
+            applicationID = application.applicationID;
+
+            return this.detainedInfo.ReleaseDetainedLicense(releasedByUserID, application.applicationID);
+        }
+
+        public clsLicense RenewLicense()
+        {
+            // First Create Application.
+            clsApplication application = new clsApplication();
+            application.applicantPersonID = this.driverInfo.personID;
+            application.applicationDate = DateTime.Now;
+            application.applicationTypeID = (int)clsApplication.enApplicationType.renewDrivingLicense;
+            application.applicationStatus = clsApplication.enApplicationStatus.Completed;
+            application.lastStatusDate = DateTime.Now;
+            application.paidFees = clsApplicationType.Find((int)clsApplication.enApplicationType.renewDrivingLicense).fees;
+            application.createdByUserID = createdByUserID;
+
+            if (!application.Save())
+            {
+                return null;
+            }
+
+            clsLicense newLicense = new clsLicense();
+            newLicense.applicationID = application.applicationID;
+            newLicense.driverID = this.driverID;
+            newLicense.licenseClass = this.licenseClass;
+            newLicense.issueDate = DateTime.Now;
+
+            int defaultValidityLength = this.licenseClassInfo.defaultValidityLength;
+
+            newLicense.expirationDate = DateTime.Now.AddYears(defaultValidityLength);
+            newLicense.notes = notes;
+            newLicense.paidFees = this.licenseClassInfo.classFees;
+            newLicense.isActive = true;
+            newLicense.issueReason = clsLicense.enIssueReason.renew;
+            newLicense.createdByUserID = createdByUserID;
+
+            if (!newLicense.Save())
+            {
+                return null;
+            }
+
+            // We need to deactivate the old License.
+            DeactivateCurrentLicense();
+
+            return newLicense;
+        }
+
+        public clsLicense Replace(enIssueReason issueReason, int createdByUserID)
+        {
+            // First Create Application.
+            clsApplication application = new clsApplication();
+
+            application.applicantPersonID = this.driverInfo.personID;
+            application.applicationDate = DateTime.Now;
+
+            application.applicationTypeID = (issueReason == enIssueReason.damagedReplacement) ?
+                (int)clsApplication.enApplicationType.replaceDamagedDrivingLicense :
+                (int)clsApplication.enApplicationType.replaceLostDrivingLicense;
+
+            application.applicationStatus = clsApplication.enApplicationStatus.Completed;
+            application.lastStatusDate = DateTime.Now;
+            application.paidFees = clsApplicationType.Find(application.applicationTypeID).fees;
+            application.createdByUserID = createdByUserID;
+
+            if (!application.Save())
+            {
+                return null;
+            }
+
+            clsLicense newLicense = new clsLicense();
+
+            newLicense.applicationID = application.applicationID;
+            newLicense.driverID = this.driverID;
+            newLicense.licenseClass = this.licenseClass;
+            newLicense.issueDate = DateTime.Now;
+            newLicense.expirationDate = this.expirationDate;
+            newLicense.notes = this.notes;
+            newLicense.paidFees = 0; // No fees for the license because it's a replacement.
+            newLicense.isActive = true;
+            newLicense.issueReason = issueReason;
+            newLicense.createdByUserID = createdByUserID;
+
+            if (!newLicense.Save())
+            {
+                return null;
+            }
+
+            // We need to deactivate the old License.
+            DeactivateCurrentLicense();
+
+            return newLicense;
+        }
     }
 }
