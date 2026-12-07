@@ -5,6 +5,111 @@
         public clsDriver driverInfo;
         public clsLicenseClass licenseClassInfo;
 
-        //public clsDetainedLicense detainedInfo { set; get; }
+        public clsDetainedLicense detainedInfo { set; get; }
+
+        public enum enMode { addNew = 0, update = 1 }
+        public enMode mode = enMode.addNew;
+
+        public enum enIssueReason { firstTime = 1, renew = 2, damagedReplacement = 3, lostReplacement = 4 }
+
+        public int licenseID { set; get; }
+
+        public int applicationID { set; get; }
+
+        public int driverID { set; get; }
+
+        public int licenseClass { set; get; }
+
+        public DateTime issueDate { set; get; }
+
+        public DateTime expirationDate { set; get; }
+
+        public string notes { set; get; }
+
+        public float paidFees { set; get; }
+
+        public bool isActive { set; get; }
+
+        public enIssueReason issueReason { set; get; }
+
+        public string issueReasonText
+        {
+            get
+            {
+                return GetIssueReasonText(this.issueReason);
+            }
+        }
+
+        public static string GetIssueReasonText(enIssueReason issueReason)
+        {
+            switch (issueReason)
+            {
+                case enIssueReason.firstTime:
+                    return "First Time";
+
+                case enIssueReason.renew:
+                    return "Renew";
+
+                case enIssueReason.damagedReplacement:
+                    return "Damaged Replacement";
+
+                case enIssueReason.lostReplacement:
+                    return "Replacement for Lost";
+
+                default:
+                    return "First Time";
+            }
+        }
+
+        public int createdByUserID { set; get; }
+
+        public bool isDetained
+        {
+            get
+            {
+                return clsDetainedLicense.IsLicenseDetained(this.licenseID);
+            }
+        }
+
+        public clsLicense()
+        {
+            this.licenseID = -1;
+            this.applicationID = -1;
+            this.driverID = -1;
+            this.licenseClass = -1;
+            this.issueDate = DateTime.Now;
+            this.expirationDate = DateTime.Now;
+            this.notes = "";
+            this.paidFees = 0;
+            this.isActive = true;
+            this.issueReason = enIssueReason.firstTime;
+            this.createdByUserID = -1;
+
+            mode = enMode.addNew;
+
+        }
+
+        public clsLicense(int licenseID, int applicationID, int driverID, int licenseClass, DateTime issueDate, DateTime expirationDate, string notes, float paidFees, bool isActive, enIssueReason issueReason, int createdByUserID)
+        {
+            this.licenseID = licenseID;
+            this.applicationID = applicationID;
+            this.driverID = driverID;
+            this.licenseClass = licenseClass;
+            this.issueDate = issueDate;
+            this.expirationDate = expirationDate;
+            this.notes = notes;
+            this.paidFees = paidFees;
+            this.isActive = isActive;
+            this.issueReason = issueReason;
+            this.createdByUserID = createdByUserID;
+
+            this.driverInfo = clsDriver.FindByDriverID(this.driverID);
+            this.licenseClassInfo = clsLicenseClass.Find(this.licenseClass);
+            this.detainedInfo = clsDetainedLicense.FindByLicenseID(this.licenseID);
+
+            mode = enMode.update;
+        }
+
+
     }
 }
