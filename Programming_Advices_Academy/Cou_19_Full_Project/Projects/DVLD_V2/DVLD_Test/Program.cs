@@ -1,6 +1,4 @@
-﻿using DVLD_Test.DataAccessTests;
-
-namespace DVLD_Test
+﻿namespace DVLD_Test
 {
     internal class Program
     {
@@ -145,7 +143,9 @@ namespace DVLD_Test
 
             // clsDetainedLicenseDataTests ..
             //clsInternationalLicenseDataTests.TestGetInternationalLicenseInfoByID(16);
-            clsInternationalLicenseDataTests.TestGetAllInternationalLicenses();
+            //clsInternationalLicenseDataTests.TestGetAllInternationalLicenses();
+            //clsInternationalLicenseDataTests.TestGetDriverInternationalLicenses(9);
+            //clsInternationalLicenseDataTests.TestGetActiveInternationalLicenseIDByDriverID(11);
 
             // ---------------------------------------------------------------
 

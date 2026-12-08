@@ -62,5 +62,44 @@ namespace DVLD_Test.DataAccessTests
                 Console.WriteLine("[EMPTY / NO ROWS] No international licenses found in InternationalLicenses table.");
             }
         }
+
+        public static void TestGetDriverInternationalLicenses(int driverID)
+        {
+            DataTable dt = clsInternationalLicenseData.GetDriverInternationalLicenses(driverID);
+
+            if (dt != null && dt.Rows.Count > 0)
+            {
+                Console.WriteLine($"[PASS] Retrieved {dt.Rows.Count} international license(s) for Driver #{driverID} " + "(ordered by ExpirationDate DESC).");
+
+                Console.WriteLine("Columns: " + string.Join(" | ", dt.Columns.Cast<DataColumn>().Select(c => c.ColumnName)));
+
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    DataRow row = dt.Rows[i];
+                    Console.WriteLine($"  Row {i + 1}: " + $"IntlLicenseID={row["InternationalLicenseID"]} | " + $"AppID={row["ApplicationID"]} | " + $"LocalLicenseID={row["IssuedUsingLocalLicenseID"]} | " + $"IssueDate={row["IssueDate"]} | " + $"ExpirationDate={row["ExpirationDate"]} | " + $"IsActive={row["IsActive"]}");
+                }
+            }
+            else
+            {
+                Console.WriteLine($"[EMPTY / NO ROWS] No international licenses found for Driver #{driverID}.");
+            }
+        }
+
+        public static void TestGetActiveInternationalLicenseIDByDriverID(int driverID)
+        {
+            int activeInternationalLicenseID = clsInternationalLicenseData.GetActiveInternationalLicenseIDByDriverID(driverID);
+
+            if (activeInternationalLicenseID == -1)
+            {
+                Console.WriteLine($"[INFO] No valid international license found for Driver #{driverID} (returned -1).");
+
+                return;
+            }
+
+            Console.WriteLine($"[PASS] Active/Valid International License FOUND for Driver #{driverID}:");
+            Console.WriteLine("-------------------------------------------------------------------------");
+            Console.WriteLine($"DriverID: {driverID} | " + $"InternationalLicenseID: {activeInternationalLicenseID}");
+            Console.WriteLine("-------------------------------------------------------------------------");
+        }
     }
 }

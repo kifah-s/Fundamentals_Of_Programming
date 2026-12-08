@@ -98,6 +98,186 @@ namespace DVLD_DataAccess
             return dt;
         }
 
+        public static DataTable GetDriverInternationalLicenses(int driverID)
+        {
+            DataTable dt = new DataTable();
 
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = @"SELECT InternationalLicenseID, ApplicationID,
+		                            IssuedUsingLocalLicenseID, IssueDate, 
+                                    ExpirationDate, IsActive
+		                     FROM
+                                    InternationalLicenses
+                             WHERE
+                                    DriverID = @driverID
+                             ORDER BY
+                                    ExpirationDate DESC";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@driverID", driverID);
+
+            try
+            {
+                connection.Open();
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    dt.Load(reader);
+                }
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                // Console.WriteLine("Error: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dt;
+        }
+
+        public static int AddNewInternationalLicense(int applicationID, int driverID, int issuedUsingLocalLicenseID, DateTime issueDate, DateTime expirationDate, bool isActive, int createdByUserID)
+        {
+            int internationalLicenseID = -1;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = @"UPDATE InternationalLicenses 
+                             SET IsActive = 0
+                             WHERE DriverID = @driverID;
+
+                             INSERT INTO InternationalLicenses
+                               (ApplicationID, DriverID, IssuedUsingLocalLicenseID,
+                                IssueDate, ExpirationDate, IsActive, CreatedByUserID)
+                             VALUES
+                                     (@applicationID, @driverID, @issuedUsingLocalLicenseID,
+                                      @issueDate, @expirationDate, @isActive, @createdByUserID);
+
+                             SELECT SCOPE_IDENTITY();";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@applicationID", applicationID);
+            command.Parameters.AddWithValue("@driverID", driverID);
+            command.Parameters.AddWithValue("@issuedUsingLocalLicenseID", issuedUsingLocalLicenseID);
+            command.Parameters.AddWithValue("@issueDate", issueDate);
+            command.Parameters.AddWithValue("@expirationDate", expirationDate);
+            command.Parameters.AddWithValue("@isActive", isActive);
+            command.Parameters.AddWithValue("@createdByUserID", createdByUserID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                {
+                    internationalLicenseID = insertedID;
+                }
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return internationalLicenseID;
+        }
+
+        public static bool UpdateInternationalLicense(int internationalLicenseID, int applicationID, int driverID, int issuedUsingLocalLicenseID, DateTime issueDate, DateTime expirationDate, bool isActive, int createdByUserID)
+        {
+            int rowsAffected = 0;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = @"UPDATE InternationalLicenses
+                             SET ApplicationID = @applicationID,
+                                 DriverID = @driverID,
+                                 IssuedUsingLocalLicenseID = @issuedUsingLocalLicenseID,
+                                 IssueDate = @issueDate,
+                                 ExpirationDate = @expirationDate,
+                                 IsActive = @isActive,
+                                 CreatedByUserID = @createdByUserID
+                             WHERE
+                                 InternationalLicenseID = @internationalLicenseID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@internationalLicenseID", internationalLicenseID);
+            command.Parameters.AddWithValue("@applicationID", applicationID);
+            command.Parameters.AddWithValue("@driverID", driverID);
+            command.Parameters.AddWithValue("@issuedUsingLocalLicenseID", issuedUsingLocalLicenseID);
+            command.Parameters.AddWithValue("@issueDate", issueDate);
+            command.Parameters.AddWithValue("@expirationDate", expirationDate);
+            command.Parameters.AddWithValue("@isActive", isActive);
+            command.Parameters.AddWithValue("@createdByUserID", createdByUserID);
+
+            try
+            {
+                connection.Open();
+
+                rowsAffected = command.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+                return false;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return (rowsAffected > 0);
+        }
+
+        public static int GetActiveInternationalLicenseIDByDriverID(int driverID)
+        {
+            int internationalLicenseID = -1;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+
+            string query = @"SELECT Top 1 InternationalLicenseID
+                             FROM InternationalLicenses
+                             WHERE DriverID = @driverID and GetDate() BETWEEN IssueDate and ExpirationDate
+                             ORDER BY ExpirationDate DESC;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@driverID", driverID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                {
+                    internationalLicenseID = insertedID;
+                }
+            }
+            catch (Exception ex)
+            {
+                //Console.WriteLine("Error: " + ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return internationalLicenseID;
+        }
     }
 }
