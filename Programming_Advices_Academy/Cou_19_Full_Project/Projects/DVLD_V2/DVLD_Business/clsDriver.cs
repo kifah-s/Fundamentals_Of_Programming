@@ -114,9 +114,14 @@ namespace DVLD_Business
             return false;
         }
 
-        //public static DataTable GetLicenses(int DriverID)
+        public static DataTable GetLicenses(int driverID)
+        {
+            return clsLicense.GetDriverLicenses(driverID);
+        }
+
+        //public static DataTable GetInternationalLicenses(int driverID)
         //{
-        //    return clsLicense.GetDriverLicenses(DriverID);
+        //    return clsInternationalLicense.GetDriverInternationalLicenses(driverID);
         //}
     }
 }
