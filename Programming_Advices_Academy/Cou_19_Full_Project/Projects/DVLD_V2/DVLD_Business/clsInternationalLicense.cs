@@ -1,4 +1,5 @@
 ﻿using DVLD_DataAccess;
+using System.Data;
 
 namespace DVLD_Business
 {
@@ -75,6 +76,77 @@ namespace DVLD_Business
             return clsInternationalLicenseData.UpdateInternationalLicense(this.internationalLicenseID, this.applicationID, this.driverID, this.issuedUsingLocalLicenseID, this.issueDate, this.expirationDate, this.isActive, this.createdByUserID);
         }
 
+        public static clsInternationalLicense Find(int internationalLicenseID)
+        {
+            int applicationID = -1;
+            int driverID = -1;
+            int issuedUsingLocalLicenseID = -1;
+            DateTime issueDate = DateTime.Now;
+            DateTime expirationDate = DateTime.Now;
+            bool isActive = true;
+            int createdByUserID = 1;
 
+            if (clsInternationalLicenseData.GetInternationalLicenseInfoByID(internationalLicenseID, ref applicationID, ref driverID, ref issuedUsingLocalLicenseID, ref issueDate, ref expirationDate, ref isActive, ref createdByUserID))
+            {
+                // Now we find the base application.
+                clsApplication application = clsApplication.FindBaseApplication(applicationID);
+
+                return new clsInternationalLicense(application.applicationID, application.applicantPersonID, application.applicationDate, (enApplicationStatus)application.applicationStatus, application.lastStatusDate, application.paidFees, application.createdByUserID, internationalLicenseID, driverID, issuedUsingLocalLicenseID, issueDate, expirationDate, isActive);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public static DataTable GetAllInternationalLicenses()
+        {
+            return clsInternationalLicenseData.GetAllInternationalLicenses();
+        }
+
+        public bool Save()
+        {
+            // Because of inheritance first we call the save method in the base class,
+            // it will take care of adding all information to the application table.
+            base.mode = (clsApplication.enMode)mode;
+
+            if (!base.Save())
+            {
+                return false;
+            }
+
+            switch (mode)
+            {
+                case enMode.addNew:
+                    {
+                        if (_AddNewInternationalLicense())
+                        {
+                            mode = enMode.update;
+
+                            return true;
+                        }
+                        else
+                        {
+                            return false;
+                        }
+                    }
+                case enMode.update:
+                    {
+                        return _UpdateInternationalLicense();
+                    }
+            }
+
+            return false;
+        }
+
+        public static int GetActiveInternationalLicenseIDByDriverID(int driverID)
+        {
+            return clsInternationalLicenseData.GetActiveInternationalLicenseIDByDriverID(driverID);
+        }
+
+        public static DataTable GetDriverInternationalLicenses(int DriverID)
+        {
+            return clsInternationalLicenseData.GetDriverInternationalLicenses(DriverID);
+        }
     }
 }
