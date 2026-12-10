@@ -119,9 +119,9 @@ namespace DVLD_Business
             return clsLicense.GetDriverLicenses(driverID);
         }
 
-        //public static DataTable GetInternationalLicenses(int driverID)
-        //{
-        //    return clsInternationalLicense.GetDriverInternationalLicenses(driverID);
-        //}
+        public static DataTable GetInternationalLicenses(int driverID)
+        {
+            return clsInternationalLicense.GetDriverInternationalLicenses(driverID);
+        }
     }
 }
