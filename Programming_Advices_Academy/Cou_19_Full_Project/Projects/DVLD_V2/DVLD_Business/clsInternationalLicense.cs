@@ -1,4 +1,6 @@
-﻿namespace DVLD_Business
+﻿using DVLD_DataAccess;
+
+namespace DVLD_Business
 {
     public class clsInternationalLicense : clsApplication
     {
@@ -18,5 +20,61 @@
         public DateTime expirationDate { set; get; }
 
         public bool isActive { set; get; }
+
+        public clsInternationalLicense()
+        {
+            // Here we set the application type to New International License.
+            this.applicationTypeID = (int)clsApplication.enApplicationType.newInternationalLicense;
+            this.internationalLicenseID = -1;
+            this.driverID = -1;
+            this.issuedUsingLocalLicenseID = -1;
+            this.issueDate = DateTime.Now;
+            this.expirationDate = DateTime.Now;
+            this.isActive = true;
+
+            mode = enMode.addNew;
+        }
+
+        public clsInternationalLicense(int applicationID, int applicantPersonID, DateTime applicationDate, enApplicationStatus applicationStatus, DateTime lastStatusDate, float paidFees, int createdByUserID, int internationalLicenseID, int driverID, int issuedUsingLocalLicenseID, DateTime issueDate, DateTime expirationDate, bool isActive)
+        {
+            // This is for the base class.
+            base.applicationID = applicationID;
+            base.applicantPersonID = applicantPersonID;
+            base.applicationDate = applicationDate;
+            base.applicationTypeID = (int)clsApplication.enApplicationType.newInternationalLicense;
+            base.applicationStatus = applicationStatus;
+            base.lastStatusDate = lastStatusDate;
+            base.paidFees = paidFees;
+            base.createdByUserID = createdByUserID;
+
+            this.internationalLicenseID = internationalLicenseID;
+            this.applicationID = applicationID;
+            this.driverID = driverID;
+            this.issuedUsingLocalLicenseID = issuedUsingLocalLicenseID;
+            this.issueDate = issueDate;
+            this.expirationDate = expirationDate;
+            this.isActive = isActive;
+            this.createdByUserID = createdByUserID;
+
+            this.driverInfo = clsDriver.FindByDriverID(this.driverID);
+
+            mode = enMode.update;
+        }
+
+        private bool _AddNewInternationalLicense()
+        {
+            // Call DataAccess Layer.
+            this.internationalLicenseID = clsInternationalLicenseData.AddNewInternationalLicense(this.applicationID, this.driverID, this.issuedUsingLocalLicenseID, this.issueDate, this.expirationDate, this.isActive, this.createdByUserID);
+
+            return (this.internationalLicenseID != -1);
+        }
+
+        private bool _UpdateInternationalLicense()
+        {
+            // Call DataAccess Layer.
+            return clsInternationalLicenseData.UpdateInternationalLicense(this.internationalLicenseID, this.applicationID, this.driverID, this.issuedUsingLocalLicenseID, this.issueDate, this.expirationDate, this.isActive, this.createdByUserID);
+        }
+
+
     }
 }

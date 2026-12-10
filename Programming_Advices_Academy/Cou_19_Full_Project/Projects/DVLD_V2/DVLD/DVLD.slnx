@@ -1,7 +1,4 @@
 <Solution>
-  <Folder Name="/Diagrams/">
-    <File Path="clsLocalDrivingLicenseApplication.drawio" />
-  </Folder>
   <Project Path="../DVLD_Business/DVLD_Business.csproj" />
   <Project Path="../DVLD_DataAccess/DVLD_DataAccess.csproj" />
   <Project Path="../DVLD_Test/DVLD_Test.csproj" Id="9022428f-d339-42e3-9d1f-7870a20450e0" />
