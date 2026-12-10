@@ -270,10 +270,68 @@ namespace DVLD_Business
             return clsTest.PassedAllTests(localDrivingLicenseApplicationID);
         }
 
-        //public int IssueLicenseForTheFirstTime(string notes, int createdByUserID)
-        //{
-        //    int driverID = -1;
-        //    clsDriver driver = clsDriver.FindByPersonID(this.applicantPersonID);
-        //}
+        public int IssueLicenseForTheFirstTime(string notes, int createdByUserID)
+        {
+            int driverID = -1;
+            clsDriver driver = clsDriver.FindByPersonID(this.applicantPersonID);
+
+            if (driver == null)
+            {
+                // We check if the driver already there for this person.
+                driver = new clsDriver();
+
+                driver.personID = this.applicantPersonID;
+                driver.createdByUserID = createdByUserID;
+
+                if (driver.Save())
+                {
+                    driverID = driver.driverID;
+                }
+                else
+                {
+                    return -1;
+                }
+            }
+            else
+            {
+                driverID = driver.driverID;
+            }
+
+            // Now we diver is there, so we add new license.
+            clsLicense license = new clsLicense();
+            license.applicationID = this.applicationID;
+            license.driverID = driverID;
+            license.licenseClass = this.licenseClassID;
+            license.issueDate = DateTime.Now;
+            license.expirationDate = DateTime.Now.AddYears(this.LicenseClassInfo.defaultValidityLength);
+            license.notes = notes;
+            license.paidFees = this.LicenseClassInfo.classFees;
+            license.isActive = true;
+            license.issueReason = clsLicense.enIssueReason.firstTime;
+            license.createdByUserID = createdByUserID;
+
+            if (license.Save())
+            {
+                // Now we should set the application status to complete.
+                this.SetComplete();
+
+                return license.licenseID;
+            }
+            else
+            {
+                return -1;
+            }
+        }
+
+        public bool IsLicenseIssued()
+        {
+            return (GetActiveLicenseID() != -1);
+        }
+
+        public int GetActiveLicenseID()
+        {
+            // This will get the license id that belongs to this application.
+            return clsLicense.GetActiveLicenseIDByPersonID(this.applicantPersonID, this.licenseClassID);
+        }
     }
 }
