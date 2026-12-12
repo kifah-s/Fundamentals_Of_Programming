@@ -18,7 +18,8 @@ namespace DVLD_Business
         {
             get
             {
-                return clsPerson.Find(applicantPersonID).fullName;
+                return base.personInfo.fullName;
+                //return clsPerson.Find(applicantPersonID).fullName;
             }
         }
 
@@ -234,7 +235,6 @@ namespace DVLD_Business
 
         public bool IsThereAnActiveScheduledTest(clsTestType.enTestType testTypeID)
         {
-
             return clsLocalDrivingLicenseApplicationData.IsThereAnActiveScheduledTest(this.localDrivingLicenseApplicationID, (int)testTypeID);
         }
 
@@ -273,6 +273,7 @@ namespace DVLD_Business
         public int IssueLicenseForTheFirstTime(string notes, int createdByUserID)
         {
             int driverID = -1;
+
             clsDriver driver = clsDriver.FindByPersonID(this.applicantPersonID);
 
             if (driver == null)
