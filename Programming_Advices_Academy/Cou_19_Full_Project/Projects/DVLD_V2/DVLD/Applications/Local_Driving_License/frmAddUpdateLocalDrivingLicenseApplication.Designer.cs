@@ -33,6 +33,11 @@
             btnApplicationInfoNext = new Button();
             ctrlPersonCardWithFilter1 = new DVLD.People.Controls.ctrlPersonCardWithFilter();
             tpApplicationInfo = new TabPage();
+            lblCreatedByUser = new Label();
+            lblFees = new Label();
+            cbLicenseClass = new ComboBox();
+            lblApplicationDate = new Label();
+            label5 = new Label();
             lblLocalDrivingLicenseApplicationID = new Label();
             label4 = new Label();
             label3 = new Label();
@@ -41,11 +46,6 @@
             lblTitle = new Label();
             btnClose = new Button();
             btnSave = new Button();
-            label5 = new Label();
-            lblApplicationDate = new Label();
-            cbLicenseClass = new ComboBox();
-            lblFees = new Label();
-            lblCreatedByUser = new Label();
             tcApplicationInfo.SuspendLayout();
             tpPersonalInfo.SuspendLayout();
             tpApplicationInfo.SuspendLayout();
@@ -84,6 +84,7 @@
             btnApplicationInfoNext.TabIndex = 28;
             btnApplicationInfoNext.Text = "Next";
             btnApplicationInfoNext.UseVisualStyleBackColor = false;
+            btnApplicationInfoNext.Click += btnApplicationInfoNext_Click;
             // 
             // ctrlPersonCardWithFilter1
             // 
@@ -95,6 +96,7 @@
             ctrlPersonCardWithFilter1.ShowAddPerson = true;
             ctrlPersonCardWithFilter1.Size = new Size(720, 450);
             ctrlPersonCardWithFilter1.TabIndex = 0;
+            ctrlPersonCardWithFilter1.onPersonSelected += ctrlPersonCardWithFilter1_onPersonSelected;
             // 
             // tpApplicationInfo
             // 
@@ -115,6 +117,56 @@
             tpApplicationInfo.TabIndex = 1;
             tpApplicationInfo.Text = "Application Info";
             tpApplicationInfo.UseVisualStyleBackColor = true;
+            // 
+            // lblCreatedByUser
+            // 
+            lblCreatedByUser.AutoSize = true;
+            lblCreatedByUser.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblCreatedByUser.Location = new Point(167, 179);
+            lblCreatedByUser.Name = "lblCreatedByUser";
+            lblCreatedByUser.Size = new Size(38, 21);
+            lblCreatedByUser.TabIndex = 9;
+            lblCreatedByUser.Text = "????";
+            // 
+            // lblFees
+            // 
+            lblFees.AutoSize = true;
+            lblFees.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblFees.Location = new Point(167, 143);
+            lblFees.Name = "lblFees";
+            lblFees.Size = new Size(46, 21);
+            lblFees.TabIndex = 8;
+            lblFees.Text = "$$$$";
+            // 
+            // cbLicenseClass
+            // 
+            cbLicenseClass.BackColor = Color.White;
+            cbLicenseClass.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbLicenseClass.FormattingEnabled = true;
+            cbLicenseClass.Location = new Point(167, 105);
+            cbLicenseClass.Name = "cbLicenseClass";
+            cbLicenseClass.Size = new Size(171, 23);
+            cbLicenseClass.TabIndex = 7;
+            // 
+            // lblApplicationDate
+            // 
+            lblApplicationDate.AutoSize = true;
+            lblApplicationDate.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblApplicationDate.Location = new Point(167, 71);
+            lblApplicationDate.Name = "lblApplicationDate";
+            lblApplicationDate.Size = new Size(80, 21);
+            lblApplicationDate.TabIndex = 6;
+            lblApplicationDate.Text = "??/??/????";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.Location = new Point(9, 179);
+            label5.Name = "label5";
+            label5.Size = new Size(96, 21);
+            label5.TabIndex = 5;
+            label5.Text = "Created By:";
             // 
             // lblLocalDrivingLicenseApplicationID
             // 
@@ -201,56 +253,7 @@
             btnSave.TabIndex = 30;
             btnSave.Text = "Save";
             btnSave.UseVisualStyleBackColor = false;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(9, 179);
-            label5.Name = "label5";
-            label5.Size = new Size(96, 21);
-            label5.TabIndex = 5;
-            label5.Text = "Created By:";
-            // 
-            // lblApplicationDate
-            // 
-            lblApplicationDate.AutoSize = true;
-            lblApplicationDate.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblApplicationDate.Location = new Point(167, 71);
-            lblApplicationDate.Name = "lblApplicationDate";
-            lblApplicationDate.Size = new Size(80, 21);
-            lblApplicationDate.TabIndex = 6;
-            lblApplicationDate.Text = "??/??/????";
-            // 
-            // cbLicenseClass
-            // 
-            cbLicenseClass.BackColor = Color.White;
-            cbLicenseClass.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbLicenseClass.FormattingEnabled = true;
-            cbLicenseClass.Location = new Point(167, 105);
-            cbLicenseClass.Name = "cbLicenseClass";
-            cbLicenseClass.Size = new Size(171, 23);
-            cbLicenseClass.TabIndex = 7;
-            // 
-            // lblFees
-            // 
-            lblFees.AutoSize = true;
-            lblFees.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblFees.Location = new Point(167, 143);
-            lblFees.Name = "lblFees";
-            lblFees.Size = new Size(46, 21);
-            lblFees.TabIndex = 8;
-            lblFees.Text = "$$$$";
-            // 
-            // lblCreatedByUser
-            // 
-            lblCreatedByUser.AutoSize = true;
-            lblCreatedByUser.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblCreatedByUser.Location = new Point(167, 179);
-            lblCreatedByUser.Name = "lblCreatedByUser";
-            lblCreatedByUser.Size = new Size(38, 21);
-            lblCreatedByUser.TabIndex = 9;
-            lblCreatedByUser.Text = "????";
+            btnSave.Click += btnSave_Click;
             // 
             // frmAddUpdateLocalDrivingLicenseApplication
             // 
@@ -264,6 +267,8 @@
             Name = "frmAddUpdateLocalDrivingLicenseApplication";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Add / Update Local Driving Licesnse Application";
+            Activated += frmAddUpdateLocalDrivingLicenseApplication_Activated;
+            Load += frmAddUpdateLocalDrivingLicenseApplication_Load;
             tcApplicationInfo.ResumeLayout(false);
             tpPersonalInfo.ResumeLayout(false);
             tpApplicationInfo.ResumeLayout(false);
