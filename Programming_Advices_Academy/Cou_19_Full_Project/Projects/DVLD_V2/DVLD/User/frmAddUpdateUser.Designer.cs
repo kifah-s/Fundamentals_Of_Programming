@@ -258,6 +258,7 @@
             Controls.Add(btnSave);
             Controls.Add(tcUserInfo);
             Controls.Add(lblTitle);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "frmAddUpdateUser";

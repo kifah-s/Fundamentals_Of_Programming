@@ -34,6 +34,7 @@ namespace DVLD.People.Controls
         }
 
         private bool _filterEnabled = true;
+
         public bool FilterEnabled
         {
             get
@@ -80,7 +81,7 @@ namespace DVLD.People.Controls
                         break;
                     }
 
-                case "National NO":
+                case "National No.":
                     {
                         ctrlPersonCard1.LoadPersonInfo(txtFilterValue.Text);
                         break;

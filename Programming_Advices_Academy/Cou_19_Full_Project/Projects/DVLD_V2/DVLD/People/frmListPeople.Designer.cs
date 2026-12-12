@@ -252,6 +252,7 @@
             Controls.Add(label1);
             Controls.Add(lblTitle);
             Controls.Add(pbPersonImage);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "frmListPeople";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "frmListPeople";

@@ -53,6 +53,8 @@
             changePasswordToolStripMenuItem = new ToolStripMenuItem();
             signOutToolStripMenuItem = new ToolStripMenuItem();
             pictureBox1 = new PictureBox();
+            localLicenseToolStripMenuItem = new ToolStripMenuItem();
+            internationalLicenseToolStripMenuItem = new ToolStripMenuItem();
             msMainMenue.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -84,42 +86,43 @@
             drivingLicensesServicesToolStripMenuItem.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             drivingLicensesServicesToolStripMenuItem.Image = Properties.Resources.drivers_license;
             drivingLicensesServicesToolStripMenuItem.Name = "drivingLicensesServicesToolStripMenuItem";
-            drivingLicensesServicesToolStripMenuItem.Size = new Size(263, 24);
+            drivingLicensesServicesToolStripMenuItem.Size = new Size(311, 70);
             drivingLicensesServicesToolStripMenuItem.Text = "Driving Licenses Services";
             // 
             // newDrivingLicenseToolStripMenuItem
             // 
+            newDrivingLicenseToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { localLicenseToolStripMenuItem, internationalLicenseToolStripMenuItem });
             newDrivingLicenseToolStripMenuItem.Image = Properties.Resources.guarantee;
             newDrivingLicenseToolStripMenuItem.Name = "newDrivingLicenseToolStripMenuItem";
-            newDrivingLicenseToolStripMenuItem.Size = new Size(373, 24);
+            newDrivingLicenseToolStripMenuItem.Size = new Size(421, 70);
             newDrivingLicenseToolStripMenuItem.Text = "New Driving License";
             // 
             // renewDrivingLicenseToolStripMenuItem
             // 
             renewDrivingLicenseToolStripMenuItem.Image = Properties.Resources.renewal;
             renewDrivingLicenseToolStripMenuItem.Name = "renewDrivingLicenseToolStripMenuItem";
-            renewDrivingLicenseToolStripMenuItem.Size = new Size(373, 24);
+            renewDrivingLicenseToolStripMenuItem.Size = new Size(421, 70);
             renewDrivingLicenseToolStripMenuItem.Text = "Renew Driving License";
             // 
             // replacementForLostOrDamagedLicenseToolStripMenuItem
             // 
             replacementForLostOrDamagedLicenseToolStripMenuItem.Image = Properties.Resources.testing;
             replacementForLostOrDamagedLicenseToolStripMenuItem.Name = "replacementForLostOrDamagedLicenseToolStripMenuItem";
-            replacementForLostOrDamagedLicenseToolStripMenuItem.Size = new Size(373, 24);
+            replacementForLostOrDamagedLicenseToolStripMenuItem.Size = new Size(421, 70);
             replacementForLostOrDamagedLicenseToolStripMenuItem.Text = "Replacement for Lost or Damaged License";
             // 
             // releaseDetainedDrivingLicenseToolStripMenuItem
             // 
             releaseDetainedDrivingLicenseToolStripMenuItem.Image = Properties.Resources.press;
             releaseDetainedDrivingLicenseToolStripMenuItem.Name = "releaseDetainedDrivingLicenseToolStripMenuItem";
-            releaseDetainedDrivingLicenseToolStripMenuItem.Size = new Size(373, 24);
+            releaseDetainedDrivingLicenseToolStripMenuItem.Size = new Size(421, 70);
             releaseDetainedDrivingLicenseToolStripMenuItem.Text = "Release Detained Driving License";
             // 
             // retakeTestToolStripMenuItem
             // 
             retakeTestToolStripMenuItem.Image = Properties.Resources.test;
             retakeTestToolStripMenuItem.Name = "retakeTestToolStripMenuItem";
-            retakeTestToolStripMenuItem.Size = new Size(373, 24);
+            retakeTestToolStripMenuItem.Size = new Size(421, 70);
             retakeTestToolStripMenuItem.Text = "Retake Test";
             // 
             // manageApplicationsToolStripMenuItem
@@ -128,7 +131,7 @@
             manageApplicationsToolStripMenuItem.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             manageApplicationsToolStripMenuItem.Image = Properties.Resources.portfolio;
             manageApplicationsToolStripMenuItem.Name = "manageApplicationsToolStripMenuItem";
-            manageApplicationsToolStripMenuItem.Size = new Size(263, 24);
+            manageApplicationsToolStripMenuItem.Size = new Size(311, 70);
             manageApplicationsToolStripMenuItem.Text = "Manage Applications";
             // 
             // localDrivingLicenseApplicationsToolStripMenuItem
@@ -151,7 +154,7 @@
             detainLicensesToolStripMenuItem.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             detainLicensesToolStripMenuItem.Image = Properties.Resources.stamp_2;
             detainLicensesToolStripMenuItem.Name = "detainLicensesToolStripMenuItem";
-            detainLicensesToolStripMenuItem.Size = new Size(263, 24);
+            detainLicensesToolStripMenuItem.Size = new Size(311, 70);
             detainLicensesToolStripMenuItem.Text = "Detain Licenses";
             // 
             // manageDetainLicensesToolStripMenuItem
@@ -180,7 +183,7 @@
             manageApplicationTypesToolStripMenuItem.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             manageApplicationTypesToolStripMenuItem.Image = Properties.Resources.website;
             manageApplicationTypesToolStripMenuItem.Name = "manageApplicationTypesToolStripMenuItem";
-            manageApplicationTypesToolStripMenuItem.Size = new Size(263, 24);
+            manageApplicationTypesToolStripMenuItem.Size = new Size(311, 70);
             manageApplicationTypesToolStripMenuItem.Text = "Manage Application Types";
             manageApplicationTypesToolStripMenuItem.Click += manageApplicationTypesToolStripMenuItem_Click;
             // 
@@ -189,7 +192,7 @@
             manageTestTypesToolStripMenuItem.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             manageTestTypesToolStripMenuItem.Image = Properties.Resources.resume;
             manageTestTypesToolStripMenuItem.Name = "manageTestTypesToolStripMenuItem";
-            manageTestTypesToolStripMenuItem.Size = new Size(263, 24);
+            manageTestTypesToolStripMenuItem.Size = new Size(311, 70);
             manageTestTypesToolStripMenuItem.Text = "Manage Test Types";
             manageTestTypesToolStripMenuItem.Click += manageTestTypesToolStripMenuItem_Click;
             // 
@@ -268,6 +271,21 @@
             pictureBox1.TabIndex = 1;
             pictureBox1.TabStop = false;
             // 
+            // localLicenseToolStripMenuItem
+            // 
+            localLicenseToolStripMenuItem.Image = Properties.Resources.house;
+            localLicenseToolStripMenuItem.Name = "localLicenseToolStripMenuItem";
+            localLicenseToolStripMenuItem.Size = new Size(272, 70);
+            localLicenseToolStripMenuItem.Text = "Local License";
+            localLicenseToolStripMenuItem.Click += localLicenseToolStripMenuItem_Click;
+            // 
+            // internationalLicenseToolStripMenuItem
+            // 
+            internationalLicenseToolStripMenuItem.Image = Properties.Resources.worldwide_shipping;
+            internationalLicenseToolStripMenuItem.Name = "internationalLicenseToolStripMenuItem";
+            internationalLicenseToolStripMenuItem.Size = new Size(272, 70);
+            internationalLicenseToolStripMenuItem.Text = "International License";
+            // 
             // frmMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -319,6 +337,8 @@
         private System.Windows.Forms.ToolStripMenuItem manageDetainLicensesToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem detainLicensesToolStripMenuItem2;
         private System.Windows.Forms.ToolStripMenuItem releaseDetainLicensesToolStripMenuItem;
+        private ToolStripMenuItem localLicenseToolStripMenuItem;
+        private ToolStripMenuItem internationalLicenseToolStripMenuItem;
     }
 }
 

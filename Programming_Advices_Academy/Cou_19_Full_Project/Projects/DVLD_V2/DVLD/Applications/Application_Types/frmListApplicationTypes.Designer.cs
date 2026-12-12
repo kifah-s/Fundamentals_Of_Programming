@@ -145,6 +145,7 @@
             Controls.Add(dgvApplicationTypes);
             Controls.Add(lblTitle);
             Controls.Add(pbApplicationTypesImage);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "frmListApplicationTypes";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Manage Application Types";

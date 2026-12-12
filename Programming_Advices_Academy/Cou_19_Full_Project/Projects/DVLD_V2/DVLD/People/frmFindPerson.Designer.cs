@@ -80,6 +80,7 @@
             Controls.Add(ctrlPersonCardWithFilter1);
             Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             ForeColor = SystemColors.ControlText;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(4, 3, 4, 3);
             Name = "frmFindPerson";
             StartPosition = FormStartPosition.CenterScreen;

@@ -62,6 +62,7 @@
             ClientSize = new Size(697, 524);
             Controls.Add(btnClose);
             Controls.Add(ctrlUserCard1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "frmUserInfo";

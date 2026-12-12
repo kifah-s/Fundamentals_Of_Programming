@@ -194,6 +194,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(lblTitle);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "frmEditTestType";

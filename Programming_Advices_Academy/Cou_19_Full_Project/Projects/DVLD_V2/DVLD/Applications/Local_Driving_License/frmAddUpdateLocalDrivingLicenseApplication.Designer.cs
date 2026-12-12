@@ -145,7 +145,7 @@
             cbLicenseClass.FormattingEnabled = true;
             cbLicenseClass.Location = new Point(167, 105);
             cbLicenseClass.Name = "cbLicenseClass";
-            cbLicenseClass.Size = new Size(171, 23);
+            cbLicenseClass.Size = new Size(216, 23);
             cbLicenseClass.TabIndex = 7;
             // 
             // lblApplicationDate
@@ -225,7 +225,7 @@
             lblTitle.ForeColor = Color.Red;
             lblTitle.Location = new Point(134, 9);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(454, 42);
+            lblTitle.Size = new Size(447, 42);
             lblTitle.TabIndex = 2;
             lblTitle.Text = "Local Driving License Application";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
@@ -242,6 +242,7 @@
             btnClose.TabIndex = 31;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = false;
+            btnClose.Click += btnClose_Click;
             // 
             // btnSave
             // 
@@ -259,11 +260,14 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(764, 597);
+            ClientSize = new Size(757, 597);
             Controls.Add(btnClose);
             Controls.Add(btnSave);
             Controls.Add(tcApplicationInfo);
             Controls.Add(lblTitle);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "frmAddUpdateLocalDrivingLicenseApplication";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Add / Update Local Driving Licesnse Application";

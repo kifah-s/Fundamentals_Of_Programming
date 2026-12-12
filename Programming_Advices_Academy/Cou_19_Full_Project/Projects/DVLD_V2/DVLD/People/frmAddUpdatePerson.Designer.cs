@@ -471,6 +471,7 @@
             Controls.Add(label1);
             Controls.Add(lblTitle);
             Font = new Font("Tahoma", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "frmAddUpdatePerson";

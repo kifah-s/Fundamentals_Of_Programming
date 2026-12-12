@@ -98,7 +98,7 @@
             // 
             cmsTestTypes.Items.AddRange(new ToolStripItem[] { editTestTypeToolStripMenuItem });
             cmsTestTypes.Name = "cmsApplicationTypes";
-            cmsTestTypes.Size = new Size(198, 48);
+            cmsTestTypes.Size = new Size(198, 26);
             // 
             // editTestTypeToolStripMenuItem
             // 
@@ -144,6 +144,7 @@
             Controls.Add(dgvTestTypes);
             Controls.Add(lblTitle);
             Controls.Add(pbTestTypesImage);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "frmListTestTypes";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "List Test Types";

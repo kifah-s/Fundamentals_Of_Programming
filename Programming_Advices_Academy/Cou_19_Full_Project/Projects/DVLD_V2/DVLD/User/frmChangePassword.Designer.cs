@@ -149,6 +149,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(ctrlUserCard1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "frmChangePassword";

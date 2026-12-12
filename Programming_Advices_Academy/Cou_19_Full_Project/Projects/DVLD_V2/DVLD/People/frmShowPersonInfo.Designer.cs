@@ -79,6 +79,7 @@
             Controls.Add(btnClose);
             Controls.Add(lblTitle);
             Controls.Add(ctrlPersonCard1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "frmShowPersonInfo";
