@@ -217,6 +217,7 @@
             // 
             lblFullName.AutoSize = true;
             lblFullName.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblFullName.ForeColor = Color.Red;
             lblFullName.Location = new Point(60, 95);
             lblFullName.Name = "lblFullName";
             lblFullName.Size = new Size(57, 21);

@@ -223,12 +223,12 @@
             lblTitle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lblTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = Color.Red;
-            lblTitle.Location = new Point(134, 9);
+            lblTitle.Location = new Point(115, 9);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(447, 42);
+            lblTitle.Size = new Size(595, 42);
             lblTitle.TabIndex = 2;
             lblTitle.Text = "Local Driving License Application";
-            lblTitle.TextAlign = ContentAlignment.MiddleCenter;
+            lblTitle.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // btnClose
             // 

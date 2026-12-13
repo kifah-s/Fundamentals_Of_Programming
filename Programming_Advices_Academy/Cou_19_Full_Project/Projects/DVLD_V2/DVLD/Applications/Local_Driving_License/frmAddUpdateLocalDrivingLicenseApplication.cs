@@ -113,6 +113,7 @@ namespace DVLD.Applications.Local_Driving_License
 
         private void btnApplicationInfoNext_Click(object sender, EventArgs e)
         {
+            // Update mode.
             if (_mode == enMode.update)
             {
                 btnSave.Enabled = true;
