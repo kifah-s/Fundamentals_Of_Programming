@@ -88,6 +88,7 @@
             btnViewPersonInfo.TabIndex = 20;
             btnViewPersonInfo.Text = "View Person Info";
             btnViewPersonInfo.UseVisualStyleBackColor = false;
+            btnViewPersonInfo.Click += btnViewPersonInfo_Click;
             // 
             // lblCreatedByUser
             // 
