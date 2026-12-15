@@ -1,0 +1,3 @@
+
+
+- Applications -> Local_Driving_License -> ctrlDrivingLicenseApplicationInfo -> btnShowLicenseInfo_Click

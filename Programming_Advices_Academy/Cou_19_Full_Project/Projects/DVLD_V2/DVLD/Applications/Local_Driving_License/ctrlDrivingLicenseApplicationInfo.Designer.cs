@@ -30,13 +30,13 @@
         {
             ctrlApplicationBasicInfo1 = new DVLD.Applications.Controls.ctrlApplicationBasicInfo();
             groupBox1 = new GroupBox();
+            btnShowLicenseInfo = new Button();
             lblPassedTests = new Label();
             lblAppliedFor = new Label();
             lblLocalDrivingLicenseApplicationID = new Label();
             label3 = new Label();
             label1 = new Label();
             label2 = new Label();
-            btnShowLicenceInfo = new Button();
             groupBox1.SuspendLayout();
             SuspendLayout();
             // 
@@ -50,7 +50,7 @@
             // groupBox1
             // 
             groupBox1.BackColor = Color.White;
-            groupBox1.Controls.Add(btnShowLicenceInfo);
+            groupBox1.Controls.Add(btnShowLicenseInfo);
             groupBox1.Controls.Add(lblPassedTests);
             groupBox1.Controls.Add(lblAppliedFor);
             groupBox1.Controls.Add(lblLocalDrivingLicenseApplicationID);
@@ -65,6 +65,19 @@
             groupBox1.TabIndex = 1;
             groupBox1.TabStop = false;
             groupBox1.Text = "Driving License Application Info";
+            // 
+            // btnShowLicenseInfo
+            // 
+            btnShowLicenseInfo.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnShowLicenseInfo.BackColor = Color.Transparent;
+            btnShowLicenseInfo.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnShowLicenseInfo.Location = new Point(647, 90);
+            btnShowLicenseInfo.Name = "btnShowLicenseInfo";
+            btnShowLicenseInfo.Size = new Size(215, 30);
+            btnShowLicenseInfo.TabIndex = 21;
+            btnShowLicenseInfo.Text = "Show License Info";
+            btnShowLicenseInfo.UseVisualStyleBackColor = false;
+            btnShowLicenseInfo.Click += btnShowLicenseInfo_Click;
             // 
             // lblPassedTests
             // 
@@ -126,18 +139,6 @@
             label2.TabIndex = 2;
             label2.Text = "D.L.App ID:";
             // 
-            // btnShowLicenceInfo
-            // 
-            btnShowLicenceInfo.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnShowLicenceInfo.BackColor = Color.Transparent;
-            btnShowLicenceInfo.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnShowLicenceInfo.Location = new Point(647, 90);
-            btnShowLicenceInfo.Name = "btnShowLicenceInfo";
-            btnShowLicenceInfo.Size = new Size(215, 30);
-            btnShowLicenceInfo.TabIndex = 21;
-            btnShowLicenceInfo.Text = "Show License Info";
-            btnShowLicenceInfo.UseVisualStyleBackColor = false;
-            // 
             // ctrlDrivingLicenseApplicationInfo
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -161,6 +162,6 @@
         private Label label2;
         private Label lblPassedTests;
         private Label lblAppliedFor;
-        private Button btnShowLicenceInfo;
+        private Button btnShowLicenseInfo;
     }
 }

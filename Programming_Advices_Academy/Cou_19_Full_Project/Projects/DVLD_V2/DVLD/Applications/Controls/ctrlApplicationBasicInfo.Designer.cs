@@ -164,6 +164,7 @@
             // 
             lblType.AutoSize = true;
             lblType.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblType.ForeColor = Color.Red;
             lblType.Location = new Point(96, 134);
             lblType.Name = "lblType";
             lblType.Size = new Size(32, 17);
