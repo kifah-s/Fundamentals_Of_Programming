@@ -136,7 +136,7 @@
             // 
             // cmsPeople
             // 
-            cmsPeople.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            cmsPeople.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmsPeople.Items.AddRange(new ToolStripItem[] { showDetailsToolStripMenuItem, addNewPersonToolStripMenuItem, editToolStripMenuItem, deleteToolStripMenuItem, sendEmailToolStripMenuItem, phoneCallToolStripMenuItem });
             cmsPeople.Name = "cmsPeople";
             cmsPeople.Size = new Size(175, 136);
@@ -229,7 +229,7 @@
             btnClose.ForeColor = Color.Red;
             btnClose.Location = new Point(745, 451);
             btnClose.Name = "btnClose";
-            btnClose.Size = new Size(100, 38);
+            btnClose.Size = new Size(100, 33);
             btnClose.TabIndex = 9;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = false;
