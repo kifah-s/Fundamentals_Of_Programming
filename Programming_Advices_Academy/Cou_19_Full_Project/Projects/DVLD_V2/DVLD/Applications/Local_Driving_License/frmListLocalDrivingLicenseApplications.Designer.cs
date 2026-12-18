@@ -69,6 +69,7 @@
             btnClose.TabIndex = 19;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = false;
+            btnClose.Click += btnClose_Click;
             // 
             // lblRecordsCount
             // 
@@ -111,7 +112,7 @@
             cmsApplications.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmsApplications.Items.AddRange(new ToolStripItem[] { showApplicationDetailsToolStripMenuItem, editApplicationToolStripMenuItem, deleteApplicationToolStripMenuItem, cancelApplicationToolStripMenuItem, scheduleTestsToolStripMenuItem, issueDrivingLicenseFirstTimeToolStripMenuItem, showLicenseToolStripMenuItem, showPersonLicenseHistoryToolStripMenuItem });
             cmsApplications.Name = "cmsApplications";
-            cmsApplications.Size = new Size(265, 180);
+            cmsApplications.Size = new Size(265, 202);
             // 
             // showApplicationDetailsToolStripMenuItem
             // 
@@ -127,6 +128,7 @@
             editApplicationToolStripMenuItem.Name = "editApplicationToolStripMenuItem";
             editApplicationToolStripMenuItem.Size = new Size(264, 22);
             editApplicationToolStripMenuItem.Text = "Edit Application";
+            editApplicationToolStripMenuItem.Click += editApplicationToolStripMenuItem_Click;
             // 
             // deleteApplicationToolStripMenuItem
             // 
@@ -214,6 +216,7 @@
             txtFilterValue.Name = "txtFilterValue";
             txtFilterValue.Size = new Size(334, 25);
             txtFilterValue.TabIndex = 14;
+            txtFilterValue.TextChanged += txtFilterValue_TextChanged;
             // 
             // cbFilterBy
             // 
@@ -224,6 +227,7 @@
             cbFilterBy.Name = "cbFilterBy";
             cbFilterBy.Size = new Size(344, 25);
             cbFilterBy.TabIndex = 13;
+            cbFilterBy.SelectedIndexChanged += cbFilterBy_SelectedIndexChanged;
             // 
             // label1
             // 

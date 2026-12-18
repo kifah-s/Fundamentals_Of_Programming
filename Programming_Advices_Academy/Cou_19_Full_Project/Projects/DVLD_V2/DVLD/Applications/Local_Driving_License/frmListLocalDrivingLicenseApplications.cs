@@ -44,6 +44,85 @@ namespace DVLD.Applications.Local_Driving_License
             cbFilterBy.SelectedIndex = 0;
         }
 
+        private void cbFilterBy_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            txtFilterValue.Visible = (cbFilterBy.Text != "None");
+
+            if (txtFilterValue.Visible)
+            {
+                txtFilterValue.Text = "";
+                txtFilterValue.Focus();
+            }
+
+            _dtAllLocalDrivingLicenseApplications.DefaultView.RowFilter = "";
+
+            lblRecordsCount.Text = dgvLocalDrivingLicenseApplications.Rows.Count.ToString();
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void txtFilterValue_TextChanged(object sender, EventArgs e)
+        {
+            string filterColumn = "";
+
+            // Map Selected Filter to real Column name.
+            switch (cbFilterBy.Text)
+            {
+                case "L.D.L.AppID":
+                    filterColumn = "LocalDrivingLicenseApplicationID";
+                    break;
+
+                case "National No.":
+                    filterColumn = "NationalNo";
+                    break;
+
+                case "Full Name":
+                    filterColumn = "FullName";
+                    break;
+
+                case "Status":
+                    filterColumn = "Status";
+                    break;
+
+                default:
+                    filterColumn = "None";
+                    break;
+            }
+
+            // Reset the filters in case nothing selected or filter value contains nothing.
+            if (txtFilterValue.Text.Trim() == "" || filterColumn == "None")
+            {
+                _dtAllLocalDrivingLicenseApplications.DefaultView.RowFilter = "";
+
+                lblRecordsCount.Text = dgvLocalDrivingLicenseApplications.Rows.Count.ToString();
+
+                return;
+            }
+
+            if (filterColumn == "LocalDrivingLicenseApplicationID")
+            {
+                // In this case we deal with integer not string.
+                _dtAllLocalDrivingLicenseApplications.DefaultView.RowFilter = string.Format("[{0}] = {1}", filterColumn, txtFilterValue.Text.Trim());
+            }
+            else
+            {
+                _dtAllLocalDrivingLicenseApplications.DefaultView.RowFilter = string.Format("[{0}] LIKE '{1}%'", filterColumn, txtFilterValue.Text.Trim());
+            }
+
+            lblRecordsCount.Text = dgvLocalDrivingLicenseApplications.Rows.Count.ToString();
+        }
+
+
+
+
+
+
+
+        // StripMenu ..
+        //-----------------------------------------------------------------------------------------------
         private void showApplicationDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmLocalDrivingLicenseApplicationInfo frm = new frmLocalDrivingLicenseApplicationInfo((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
@@ -53,5 +132,19 @@ namespace DVLD.Applications.Local_Driving_License
             // Refresh.
             frmListLocalDrivingLicenseApplications_Load(null, null);
         }
+
+        private void editApplicationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+
+
+
+
+
+
+        //-----------------------------------------------------------------------------------------------
+
     }
 }
