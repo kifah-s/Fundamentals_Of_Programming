@@ -64,6 +64,7 @@
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "frmLocalDrivingLicenseApplicationInfo";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Local Driving License Application Info";
             Load += frmLocalDrivingLicenseApplicationInfo_Load;
             ResumeLayout(false);
