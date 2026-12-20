@@ -158,6 +158,7 @@
             scheduleVisionTestToolStripMenuItem.Name = "scheduleVisionTestToolStripMenuItem";
             scheduleVisionTestToolStripMenuItem.Size = new Size(201, 22);
             scheduleVisionTestToolStripMenuItem.Text = "Schedule Vision Test";
+            scheduleVisionTestToolStripMenuItem.Click += scheduleVisionTestToolStripMenuItem_Click;
             // 
             // scheduleWrittenTestToolStripMenuItem
             // 
@@ -165,6 +166,7 @@
             scheduleWrittenTestToolStripMenuItem.Name = "scheduleWrittenTestToolStripMenuItem";
             scheduleWrittenTestToolStripMenuItem.Size = new Size(201, 22);
             scheduleWrittenTestToolStripMenuItem.Text = "Schedule Written Test";
+            scheduleWrittenTestToolStripMenuItem.Click += scheduleWrittenTestToolStripMenuItem_Click;
             // 
             // scheduleStreetTestToolStripMenuItem
             // 
@@ -172,6 +174,7 @@
             scheduleStreetTestToolStripMenuItem.Name = "scheduleStreetTestToolStripMenuItem";
             scheduleStreetTestToolStripMenuItem.Size = new Size(201, 22);
             scheduleStreetTestToolStripMenuItem.Text = "Schedule Street Test";
+            scheduleStreetTestToolStripMenuItem.Click += scheduleStreetTestToolStripMenuItem_Click;
             // 
             // issueDrivingLicenseFirstTimeToolStripMenuItem
             // 
@@ -179,6 +182,7 @@
             issueDrivingLicenseFirstTimeToolStripMenuItem.Name = "issueDrivingLicenseFirstTimeToolStripMenuItem";
             issueDrivingLicenseFirstTimeToolStripMenuItem.Size = new Size(264, 22);
             issueDrivingLicenseFirstTimeToolStripMenuItem.Text = "Issue Driving License (First Time)";
+            issueDrivingLicenseFirstTimeToolStripMenuItem.Click += issueDrivingLicenseFirstTimeToolStripMenuItem_Click;
             // 
             // showLicenseToolStripMenuItem
             // 
@@ -208,6 +212,7 @@
             btnAddNewApplication.Size = new Size(51, 48);
             btnAddNewApplication.TabIndex = 15;
             btnAddNewApplication.UseVisualStyleBackColor = false;
+            btnAddNewApplication.Click += btnAddNewApplication_Click;
             // 
             // txtFilterValue
             // 
@@ -217,6 +222,7 @@
             txtFilterValue.Size = new Size(334, 25);
             txtFilterValue.TabIndex = 14;
             txtFilterValue.TextChanged += txtFilterValue_TextChanged;
+            txtFilterValue.KeyPress += txtFilterValue_KeyPress;
             // 
             // cbFilterBy
             // 

@@ -115,10 +115,111 @@ namespace DVLD.Applications.Local_Driving_License
             lblRecordsCount.Text = dgvLocalDrivingLicenseApplications.Rows.Count.ToString();
         }
 
+        private void txtFilterValue_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            // We allow number incase L.D.L.AppID id is selected.
+            if (cbFilterBy.Text == "L.D.L.AppID")
+            {
+                e.Handled = !char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar);
+            }
+        }
+
+        /*******************vistionTestToolStripMenuItem_Click**************************
+        private void vistionTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int localDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+
+            clsTestAppointment appointment = clsTestAppointment.GetLastTestAppointment(localDrivingLicenseApplicationID,clsTestType.enTestType.visionTest);
+
+            if (appointment == null)
+            {
+                MessageBox.Show("No Vision Test Appointment Found!", "Set Appointment", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                return;
+            }
+
+            //frmTakeTest frm = new frmTakeTest(appointment.testAppointmentID, clsTestType.enTestType.visionTest);
+
+            //frm.ShowDialog();
+        }
+        */
+
+        /***************writtenTestToolStripMenuItem_Click**************************
+        private void writtenTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int localDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+
+            if (!clsLocalDrivingLicenseApplication.DoesPassTestType(localDrivingLicenseApplicationID, clsTestType.enTestType.visionTest))
+            {
+                MessageBox.Show("Person Should Pass the Vision Test First!", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                return;
+            }
+
+            clsTestAppointment appointment = clsTestAppointment.GetLastTestAppointment(localDrivingLicenseApplicationID, clsTestType.enTestType.writtenTest);
+
+            if (appointment == null)
+            {
+                MessageBox.Show("No Written Test Appointment Found!", "Set Appointment", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                return;
+            }
+
+            //frmTakeTest frm = new frmTakeTest(appointment.testAppointmentID, clsTestType.enTestType.writtenTest);
+
+            //frm.ShowDialog();
+        }
+        */
+
+        /*******************streetTestToolStripMenuItem_Click*******************
+        private void streetTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int localDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+
+            if (!clsLocalDrivingLicenseApplication.DoesPassTestType(localDrivingLicenseApplicationID, clsTestType.enTestType.writtenTest))
+            {
+                MessageBox.Show("Person Should Pass the Written Test First!", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                return;
+            }
+
+            clsTestAppointment appointment = clsTestAppointment.GetLastTestAppointment(localDrivingLicenseApplicationID, clsTestType.enTestType.streetTest);
+
+            if (appointment == null)
+            {
+                MessageBox.Show("No Street Test Appointment Found!", "Set Appointment", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                return;
+            }
 
 
+            //frmTakeTest frm = new frmTakeTest(appointment.testAppointmentID, clsTestType.enTestType.streetTest);
 
+            //frm.ShowDialog();
+        }
+        */
 
+        private void _ScheduleTest(clsTestType.enTestType testType)
+        {
+            int localDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+
+            //frmListTestAppointments frm = new frmListTestAppointments(localDrivingLicenseApplicationID, testType);
+
+            //frm.ShowDialog();
+
+            // Refresh.
+            frmListLocalDrivingLicenseApplications_Load(null, null);
+        }
+
+        private void btnAddNewApplication_Click(object sender, EventArgs e)
+        {
+            frmAddUpdateLocalDrivingLicenseApplication frm = new frmAddUpdateLocalDrivingLicenseApplication();
+
+            frm.ShowDialog();
+
+            // Refresh.
+            frmListLocalDrivingLicenseApplications_Load(null, null);
+        }
 
 
         // StripMenu ..
@@ -135,8 +236,54 @@ namespace DVLD.Applications.Local_Driving_License
 
         private void editApplicationToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            int localDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
 
+            frmAddUpdateLocalDrivingLicenseApplication frm = new frmAddUpdateLocalDrivingLicenseApplication(localDrivingLicenseApplicationID);
+
+            frm.ShowDialog();
+
+            // Refresh.
+            frmListLocalDrivingLicenseApplications_Load(null, null);
         }
+
+        private void scheduleVisionTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // _ScheduleTest(clsTestType.enTestType.visionTest);
+        }
+
+        private void scheduleWrittenTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // _ScheduleTest(clsTestType.enTestType.writtenTest);
+        }
+
+        private void scheduleStreetTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // _ScheduleTest(clsTestType.enTestType.streetTest);
+        }
+
+        private void issueDrivingLicenseFirstTimeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int localDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+
+            // frmIssueDriverLicenseFirstTime frm = new frmIssueDriverLicenseFirstTime(localDrivingLicenseApplicationID);
+
+            // frm.ShowDialog();
+
+            // Refresh.
+            frmListLocalDrivingLicenseApplications_Load(null, null);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
