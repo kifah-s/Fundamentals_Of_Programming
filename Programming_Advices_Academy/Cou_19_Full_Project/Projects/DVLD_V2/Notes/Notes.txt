@@ -13,6 +13,8 @@
 
 - Applications -> Local_Driving_License -> frmListLocalDrivingLicenseApplications -> issueDrivingLicenseFirstTimeToolStripMenuItem_Click.
 
-- 
+- Applications -> Local_Driving_License -> frmListLocalDrivingLicenseApplications -> showLicenseToolStripMenuItem_Click.
+
+- Applications -> Local_Driving_License -> frmListLocalDrivingLicenseApplications -> showPersonLicenseHistoryToolStripMenuItem_Click.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------

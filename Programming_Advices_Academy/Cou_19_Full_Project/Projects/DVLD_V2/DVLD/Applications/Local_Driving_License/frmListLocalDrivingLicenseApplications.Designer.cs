@@ -112,7 +112,8 @@
             cmsApplications.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmsApplications.Items.AddRange(new ToolStripItem[] { showApplicationDetailsToolStripMenuItem, editApplicationToolStripMenuItem, deleteApplicationToolStripMenuItem, cancelApplicationToolStripMenuItem, scheduleTestsToolStripMenuItem, issueDrivingLicenseFirstTimeToolStripMenuItem, showLicenseToolStripMenuItem, showPersonLicenseHistoryToolStripMenuItem });
             cmsApplications.Name = "cmsApplications";
-            cmsApplications.Size = new Size(265, 202);
+            cmsApplications.Size = new Size(265, 180);
+            cmsApplications.Opening += cmsApplications_Opening;
             // 
             // showApplicationDetailsToolStripMenuItem
             // 
@@ -136,6 +137,7 @@
             deleteApplicationToolStripMenuItem.Name = "deleteApplicationToolStripMenuItem";
             deleteApplicationToolStripMenuItem.Size = new Size(264, 22);
             deleteApplicationToolStripMenuItem.Text = "Delete Application";
+            deleteApplicationToolStripMenuItem.Click += deleteApplicationToolStripMenuItem_Click;
             // 
             // cancelApplicationToolStripMenuItem
             // 
@@ -143,6 +145,7 @@
             cancelApplicationToolStripMenuItem.Name = "cancelApplicationToolStripMenuItem";
             cancelApplicationToolStripMenuItem.Size = new Size(264, 22);
             cancelApplicationToolStripMenuItem.Text = "Cancel Application";
+            cancelApplicationToolStripMenuItem.Click += cancelApplicationToolStripMenuItem_Click;
             // 
             // scheduleTestsToolStripMenuItem
             // 
@@ -190,6 +193,7 @@
             showLicenseToolStripMenuItem.Name = "showLicenseToolStripMenuItem";
             showLicenseToolStripMenuItem.Size = new Size(264, 22);
             showLicenseToolStripMenuItem.Text = "Show License";
+            showLicenseToolStripMenuItem.Click += showLicenseToolStripMenuItem_Click;
             // 
             // showPersonLicenseHistoryToolStripMenuItem
             // 
@@ -197,6 +201,7 @@
             showPersonLicenseHistoryToolStripMenuItem.Name = "showPersonLicenseHistoryToolStripMenuItem";
             showPersonLicenseHistoryToolStripMenuItem.Size = new Size(264, 22);
             showPersonLicenseHistoryToolStripMenuItem.Text = "Show Person License History";
+            showPersonLicenseHistoryToolStripMenuItem.Click += showPersonLicenseHistoryToolStripMenuItem_Click;
             // 
             // btnAddNewApplication
             // 

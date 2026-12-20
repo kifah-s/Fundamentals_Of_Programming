@@ -47,11 +47,11 @@
             btnClose.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnClose.BackColor = Color.White;
             btnClose.FlatStyle = FlatStyle.Flat;
-            btnClose.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnClose.Font = new Font("Tahoma", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnClose.ForeColor = Color.Red;
-            btnClose.Location = new Point(688, 436);
+            btnClose.Location = new Point(670, 435);
             btnClose.Name = "btnClose";
-            btnClose.Size = new Size(100, 38);
+            btnClose.Size = new Size(118, 29);
             btnClose.TabIndex = 18;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = false;

@@ -79,6 +79,8 @@ namespace DVLD.Applications.Local_Driving_License
 
         private void btnShowLicenseInfo_Click(object sender, EventArgs e)
         {
+            MessageBox.Show("This feature is not ready yet.", "Not Available", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
             //frmShowLicenseInfo frm = new frmShowLicenseInfo(_LocalDrivingLicenseApplication.GetActiveLicenseID());
             //frm.ShowDialog();
         }
