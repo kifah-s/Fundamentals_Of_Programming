@@ -1,6 +1,6 @@
 ﻿namespace DVLD.Tests.Controls
 {
-    partial class crlScheduleTest
+    partial class ctrlScheduleTest
     {
         /// <summary> 
         /// Required designer variable.

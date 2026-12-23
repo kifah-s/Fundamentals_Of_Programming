@@ -4,7 +4,7 @@ using DVLD_Business;
 
 namespace DVLD.Tests.Controls
 {
-    public partial class crlScheduleTest : UserControl
+    public partial class ctrlScheduleTest : UserControl
     {
         public enum enMode { addNew = 0, update = 1 };
         private enMode _mode = enMode.addNew;
@@ -329,7 +329,7 @@ namespace DVLD.Tests.Controls
             return true;
         }
 
-        public crlScheduleTest()
+        public ctrlScheduleTest()
         {
             InitializeComponent();
         }
