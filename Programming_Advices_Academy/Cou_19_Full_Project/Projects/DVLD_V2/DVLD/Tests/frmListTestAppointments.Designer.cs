@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             pbTestTypeImage = new PictureBox();
             lblTitle = new Label();
             ctrlDrivingLicenseApplicationInfo1 = new DVLD.Applications.Local_Driving_License.ctrlDrivingLicenseApplicationInfo();
@@ -37,8 +38,12 @@
             btnClose = new Button();
             lblRecordsCount = new Label();
             label2 = new Label();
+            cmsApplications = new ContextMenuStrip(components);
+            editToolStripMenuItem = new ToolStripMenuItem();
+            takeTestToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)pbTestTypeImage).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvLicenseTestAppointments).BeginInit();
+            cmsApplications.SuspendLayout();
             SuspendLayout();
             // 
             // pbTestTypeImage
@@ -64,6 +69,7 @@
             // 
             // ctrlDrivingLicenseApplicationInfo1
             // 
+            ctrlDrivingLicenseApplicationInfo1.BackColor = Color.White;
             ctrlDrivingLicenseApplicationInfo1.Location = new Point(12, 182);
             ctrlDrivingLicenseApplicationInfo1.Name = "ctrlDrivingLicenseApplicationInfo1";
             ctrlDrivingLicenseApplicationInfo1.Size = new Size(886, 346);
@@ -90,6 +96,7 @@
             btnAddNewAppointment.Size = new Size(33, 35);
             btnAddNewAppointment.TabIndex = 4;
             btnAddNewAppointment.UseVisualStyleBackColor = true;
+            btnAddNewAppointment.Click += btnAddNewAppointment_Click;
             // 
             // dgvLicenseTestAppointments
             // 
@@ -114,6 +121,7 @@
             btnClose.TabIndex = 12;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = false;
+            btnClose.Click += btnClose_Click;
             // 
             // lblRecordsCount
             // 
@@ -139,10 +147,35 @@
             label2.TabIndex = 10;
             label2.Text = "Records: ";
             // 
+            // cmsApplications
+            // 
+            cmsApplications.Items.AddRange(new ToolStripItem[] { editToolStripMenuItem, takeTestToolStripMenuItem });
+            cmsApplications.Name = "cmsApplications";
+            cmsApplications.Size = new Size(129, 48);
+            // 
+            // editToolStripMenuItem
+            // 
+            editToolStripMenuItem.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            editToolStripMenuItem.Image = Properties.Resources.edit_04;
+            editToolStripMenuItem.Name = "editToolStripMenuItem";
+            editToolStripMenuItem.Size = new Size(128, 22);
+            editToolStripMenuItem.Text = "Edit";
+            editToolStripMenuItem.Click += editToolStripMenuItem_Click;
+            // 
+            // takeTestToolStripMenuItem
+            // 
+            takeTestToolStripMenuItem.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            takeTestToolStripMenuItem.Image = Properties.Resources.test_02;
+            takeTestToolStripMenuItem.Name = "takeTestToolStripMenuItem";
+            takeTestToolStripMenuItem.Size = new Size(128, 22);
+            takeTestToolStripMenuItem.Text = "Take Test";
+            takeTestToolStripMenuItem.Click += takeTestToolStripMenuItem_Click;
+            // 
             // frmListTestAppointments
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoScroll = true;
             BackColor = Color.White;
             ClientSize = new Size(899, 785);
             Controls.Add(btnClose);
@@ -159,8 +192,10 @@
             MinimizeBox = false;
             Name = "frmListTestAppointments";
             Text = "List Test Appointments";
+            Load += frmListTestAppointments_Load;
             ((System.ComponentModel.ISupportInitialize)pbTestTypeImage).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvLicenseTestAppointments).EndInit();
+            cmsApplications.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -176,5 +211,8 @@
         private Button btnClose;
         private Label lblRecordsCount;
         private Label label2;
+        private ContextMenuStrip cmsApplications;
+        private ToolStripMenuItem editToolStripMenuItem;
+        private ToolStripMenuItem takeTestToolStripMenuItem;
     }
 }

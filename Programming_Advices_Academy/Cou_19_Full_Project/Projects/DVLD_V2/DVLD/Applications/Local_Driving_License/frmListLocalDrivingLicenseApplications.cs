@@ -1,4 +1,5 @@
-﻿using DVLD_Business;
+﻿using DVLD.Tests;
+using DVLD_Business;
 using System.Data;
 
 namespace DVLD.Applications.Local_Driving_License
@@ -260,9 +261,9 @@ namespace DVLD.Applications.Local_Driving_License
         {
             int localDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
 
-            //frmListTestAppointments frm = new frmListTestAppointments(localDrivingLicenseApplicationID, testType);
+            frmListTestAppointments frm = new frmListTestAppointments(localDrivingLicenseApplicationID, testType);
 
-            //frm.ShowDialog();
+            frm.ShowDialog();
 
             // Refresh.
             frmListLocalDrivingLicenseApplications_Load(null, null);
@@ -348,23 +349,17 @@ namespace DVLD.Applications.Local_Driving_License
 
         private void scheduleVisionTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("This feature is not ready yet.", "Not Available", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            // _ScheduleTest(clsTestType.enTestType.visionTest);
+            _ScheduleTest(clsTestType.enTestType.visionTest);
         }
 
         private void scheduleWrittenTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("This feature is not ready yet.", "Not Available", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            // _ScheduleTest(clsTestType.enTestType.writtenTest);
+            _ScheduleTest(clsTestType.enTestType.writtenTest);
         }
 
         private void scheduleStreetTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("This feature is not ready yet.", "Not Available", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            // _ScheduleTest(clsTestType.enTestType.streetTest);
+            _ScheduleTest(clsTestType.enTestType.streetTest);
         }
 
         private void issueDrivingLicenseFirstTimeToolStripMenuItem_Click(object sender, EventArgs e)

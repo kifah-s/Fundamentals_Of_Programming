@@ -3,14 +3,6 @@
 
 - Applications -> Local_Driving_License -> ctrlDrivingLicenseApplicationInfo -> btnShowLicenseInfo_Click.
 
-- Applications -> Local_Driving_License -> frmListLocalDrivingLicenseApplications -> _ScheduleTest -> frmListTestAppointments.
-
-- Applications -> Local_Driving_License -> frmListLocalDrivingLicenseApplications -> scheduleVisionTestToolStripMenuItem_Click.
-
-- Applications -> Local_Driving_License -> frmListLocalDrivingLicenseApplications -> scheduleWrittenTestToolStripMenuItem_Click.
-
-- Applications -> Local_Driving_License -> frmListLocalDrivingLicenseApplications -> scheduleStreetTestToolStripMenuItem_Click.
-
 - Applications -> Local_Driving_License -> frmListLocalDrivingLicenseApplications -> issueDrivingLicenseFirstTimeToolStripMenuItem_Click.
 
 - Applications -> Local_Driving_License -> frmListLocalDrivingLicenseApplications -> showLicenseToolStripMenuItem_Click.
