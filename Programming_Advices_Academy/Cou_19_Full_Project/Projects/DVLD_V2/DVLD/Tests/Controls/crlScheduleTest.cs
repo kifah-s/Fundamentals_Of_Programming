@@ -75,7 +75,6 @@ namespace DVLD.Tests.Controls
 
             _localDrivingLicenseApplicationID = localDrivingLicenseApplicationID;
             _testAppointmentID = appointmentID;
-            //_localDrivingLicenseApplicationID = localDrivingLicenseApplicationID;
             _LocalDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingAppLicenseID(_localDrivingLicenseApplicationID);
 
             if (_LocalDrivingLicenseApplication == null)
