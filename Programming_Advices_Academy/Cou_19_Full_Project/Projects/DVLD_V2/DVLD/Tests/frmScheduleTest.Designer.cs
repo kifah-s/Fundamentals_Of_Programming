@@ -47,7 +47,7 @@
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Tahoma", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnClose.ForeColor = Color.Red;
-            btnClose.Location = new Point(12, 534);
+            btnClose.Location = new Point(291, 531);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(114, 32);
             btnClose.TabIndex = 4;
