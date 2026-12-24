@@ -69,6 +69,7 @@
             // 
             // ctrlDrivingLicenseApplicationInfo1
             // 
+            ctrlDrivingLicenseApplicationInfo1.AutoScroll = true;
             ctrlDrivingLicenseApplicationInfo1.BackColor = Color.White;
             ctrlDrivingLicenseApplicationInfo1.Location = new Point(12, 182);
             ctrlDrivingLicenseApplicationInfo1.Name = "ctrlDrivingLicenseApplicationInfo1";
@@ -105,7 +106,7 @@
             dgvLicenseTestAppointments.GridColor = SystemColors.ControlDark;
             dgvLicenseTestAppointments.Location = new Point(18, 563);
             dgvLicenseTestAppointments.Name = "dgvLicenseTestAppointments";
-            dgvLicenseTestAppointments.Size = new Size(866, 165);
+            dgvLicenseTestAppointments.Size = new Size(866, 82);
             dgvLicenseTestAppointments.TabIndex = 5;
             // 
             // btnClose
@@ -115,7 +116,7 @@
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Tahoma", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnClose.ForeColor = Color.Red;
-            btnClose.Location = new Point(769, 734);
+            btnClose.Location = new Point(769, 651);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(115, 33);
             btnClose.TabIndex = 12;
@@ -129,7 +130,7 @@
             lblRecordsCount.AutoSize = true;
             lblRecordsCount.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblRecordsCount.ForeColor = Color.Black;
-            lblRecordsCount.Location = new Point(89, 734);
+            lblRecordsCount.Location = new Point(90, 650);
             lblRecordsCount.Name = "lblRecordsCount";
             lblRecordsCount.Size = new Size(24, 21);
             lblRecordsCount.TabIndex = 11;
@@ -141,7 +142,7 @@
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.Black;
-            label2.Location = new Point(18, 734);
+            label2.Location = new Point(18, 649);
             label2.Name = "label2";
             label2.Size = new Size(78, 21);
             label2.TabIndex = 10;
@@ -173,11 +174,10 @@
             // 
             // frmListTestAppointments
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
             AutoScroll = true;
             BackColor = Color.White;
-            ClientSize = new Size(899, 785);
+            ClientSize = new Size(899, 692);
             Controls.Add(btnClose);
             Controls.Add(lblRecordsCount);
             Controls.Add(label2);
@@ -191,6 +191,7 @@
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "frmListTestAppointments";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "List Test Appointments";
             Load += frmListTestAppointments_Load;
             ((System.ComponentModel.ISupportInitialize)pbTestTypeImage).EndInit();
