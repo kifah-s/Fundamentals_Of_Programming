@@ -11,3 +11,6 @@
 
 -----------------------------------------------------------------------------------------------------
 
+"Tests .."
+
+- Tests -> frmListTestAppointments -> takeTestToolStripMenuItem_Click.
