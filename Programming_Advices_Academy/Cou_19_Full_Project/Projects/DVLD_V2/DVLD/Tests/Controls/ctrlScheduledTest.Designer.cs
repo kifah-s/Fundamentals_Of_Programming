@@ -161,7 +161,7 @@
             // 
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label7.Location = new Point(328, 279);
+            label7.Location = new Point(326, 279);
             label7.Name = "label7";
             label7.Size = new Size(62, 20);
             label7.TabIndex = 9;
@@ -232,7 +232,7 @@
             // 
             lblTestID.AutoSize = true;
             lblTestID.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTestID.Location = new Point(389, 279);
+            lblTestID.Location = new Point(388, 279);
             lblTestID.Name = "lblTestID";
             lblTestID.Size = new Size(37, 20);
             lblTestID.TabIndex = 16;
