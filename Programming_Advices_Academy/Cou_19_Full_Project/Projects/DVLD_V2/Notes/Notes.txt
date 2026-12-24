@@ -10,7 +10,3 @@
 - Applications -> Local_Driving_License -> frmListLocalDrivingLicenseApplications -> showPersonLicenseHistoryToolStripMenuItem_Click.
 
 -----------------------------------------------------------------------------------------------------
-
-"Tests .."
-
-- Tests -> frmListTestAppointments -> takeTestToolStripMenuItem_Click.

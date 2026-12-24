@@ -34,7 +34,7 @@
             rbFail = new RadioButton();
             lblUserMessage = new Label();
             label2 = new Label();
-            textBox1 = new TextBox();
+            txtNotes = new TextBox();
             btnSave = new Button();
             btnClose = new Button();
             SuspendLayout();
@@ -102,13 +102,13 @@
             label2.TabIndex = 5;
             label2.Text = "Notes:";
             // 
-            // textBox1
+            // txtNotes
             // 
-            textBox1.Location = new Point(74, 417);
-            textBox1.Multiline = true;
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(552, 113);
-            textBox1.TabIndex = 6;
+            txtNotes.Location = new Point(74, 417);
+            txtNotes.Multiline = true;
+            txtNotes.Name = "txtNotes";
+            txtNotes.Size = new Size(552, 113);
+            txtNotes.TabIndex = 6;
             // 
             // btnSave
             // 
@@ -120,6 +120,7 @@
             btnSave.TabIndex = 29;
             btnSave.Text = "Save";
             btnSave.UseVisualStyleBackColor = false;
+            btnSave.Click += btnSave_Click;
             // 
             // btnClose
             // 
@@ -133,16 +134,17 @@
             btnClose.TabIndex = 28;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = false;
+            btnClose.Click += btnClose_Click;
             // 
             // frmTakeTest
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(638, 575);
+            ClientSize = new Size(644, 575);
             Controls.Add(btnSave);
             Controls.Add(btnClose);
-            Controls.Add(textBox1);
+            Controls.Add(txtNotes);
             Controls.Add(label2);
             Controls.Add(lblUserMessage);
             Controls.Add(rbFail);
@@ -154,6 +156,7 @@
             MinimizeBox = false;
             Name = "frmTakeTest";
             Text = "Take Test";
+            Load += frmTakeTest_Load;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -166,7 +169,7 @@
         private RadioButton rbFail;
         private Label lblUserMessage;
         private Label label2;
-        private TextBox textBox1;
+        private TextBox txtNotes;
         private Button btnSave;
         private Button btnClose;
     }
